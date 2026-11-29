@@ -302,19 +302,43 @@ def main():
     ap.add_argument("--discount", type=float, default=0.20)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--out", default="results.json")
+    ap.add_argument("--items", help="reuse a previously collected items file instead of collecting")
     a = ap.parse_args()
-    items = []
-    if a.bunjang:
-        items += json.load(open(a.bunjang))
-    items += daangn_collect(a.daangn_queries)
+    base = os.path.splitext(a.out)[0]
+    if a.items and os.path.exists(a.items):
+        items = json.load(open(a.items))
+    else:
+        items = []
+        if a.bunjang:
+            items += json.load(open(a.bunjang))
+        items += daangn_collect(a.daangn_queries)
+        json.dump(items, open(base + ".items.json", "w"), ensure_ascii=False)
     print("collected", len(items), file=sys.stderr)
     cand = prefilter(items)
     print("after prefilter", len(cand), file=sys.stderr)
-    res = []
-    with cf.ThreadPoolExecutor(a.workers) as ex:
-        for i, r in enumerate(ex.map(lambda x: process(x, a.fx), cand)):
+    # checkpoint: one JSON line per processed listing, so a crash/restart resumes
+    ckpt = base + ".done.jsonl"
+    res, done = [], set()
+    if os.path.exists(ckpt):
+        for line in open(ckpt):
+            try:
+                r = json.loads(line); res.append(r); done.add(r["url"])
+            except Exception:
+                pass
+    todo = [c for c in cand if c["url"] not in done]
+    print("resume: done", len(done), "todo", len(todo), file=sys.stderr)
+
+    def safe(x):
+        try:
+            return process(x, a.fx)
+        except Exception as e:
+            return dict(x, status="error", error=repr(e))
+
+    with open(ckpt, "a") as fh, cf.ThreadPoolExecutor(a.workers) as ex:
+        for i, r in enumerate(ex.map(safe, todo), 1):
             res.append(r)
-            if i % 20 == 0:
+            fh.write(json.dumps(r, ensure_ascii=False) + "\n"); fh.flush()
+            if i % 100 == 0:
                 print("processed", i, file=sys.stderr)
     json.dump(res, open(a.out, "w"), ensure_ascii=False, indent=1)
     from collections import Counter
