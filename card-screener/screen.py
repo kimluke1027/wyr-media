@@ -249,11 +249,36 @@ def match_snk(slab):
                     continue
             if lang_of_snk(a) != want_lang:
                 continue
+            if not set_consistent(slab, a):
+                continue
             if all(c["id"] != a["id"] for c in cands):
                 cands.append(a)
         if cands:
             break
     return cands
+
+
+def set_consistent(slab, a):
+    """Card number alone is not unique (reprints, old sets). Require the number as printed on the
+    card (e.g. 308/190, 206/XY-P, OP05-119) to appear in the SNKRDUNK product name."""
+    name = (a.get("name") or "") + " " + (a.get("localizedName") or "")
+    nn = norm(name)
+    printed = (slab.get("printed_number") or "").upper().replace(" ", "")
+    if slab.get("game") == "onepiece":
+        c = op_code(slab)
+        return bool(c) and norm(c) in nn
+    m = re.match(r"^0*(\d+)/([A-Z0-9-]+)$", printed)
+    if m:
+        num, tail = m.group(1), m.group(2)
+        if tail.isdigit():  # 308/190 style
+            return bool(re.search(rf"\b0*{num}/0*{int(tail)}\b", name))
+        # promo style 206/XY-P -> "[XY-P 206]"
+        return norm(tail) in nn and bool(re.search(rf"\b0*{num}\b", name))
+    # no printed number: fall back to a set code from the label if there is one
+    setm = re.search(r"\b(SV-P|S-P|SM-P|XY-P|BW-P|M-P)\b", (slab.get("label_set") or "").upper())
+    if setm:
+        return norm(setm.group(1)) in nn
+    return False
 
 
 def grade_code(slab):
@@ -289,7 +314,7 @@ def ref_price(pid, gcode, days=60):
         ps.append(t["price"])
         if len(ps) >= 10:
             break
-    if len(ps) < 3:
+    if len(ps) < 5:
         return None
     return {"median_jpy": statistics.median(ps), "n": len(ps), "trades_jpy": ps}
 
