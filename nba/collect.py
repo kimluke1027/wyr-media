@@ -92,10 +92,27 @@ def team_schedule(tid):
         me = next(t for t in c["competitors"] if t["team"]["id"] == str(tid))
         op = next(t for t in c["competitors"] if t["team"]["id"] != str(tid))
         pf, pa = float(me["score"]["value"]), float(op["score"]["value"])
-        games.append({"date": e["date"], "home": me["homeAway"] == "home",
+        games.append({"id": e["id"], "date": e["date"], "home": me["homeAway"] == "home",
                       "opp": op["team"]["abbreviation"], "pf": pf, "pa": pa, "win": pf > pa})
     games.sort(key=lambda g: g["date"])
     return games
+
+
+def recent_players(tid, games, n=3):
+    """최근 n경기에 실제로 뛴 선수 이름(정규화) 집합"""
+    played = set()
+    for g in games[-n:]:
+        try:
+            box = get(f"{ESPN}/summary?event={g['id']}")["boxscore"]["players"]
+        except Exception:  # noqa: BLE001
+            continue
+        for team in box:
+            if team["team"]["id"] != str(tid):
+                continue
+            for a in team["statistics"][0]["athletes"]:
+                if not a.get("didNotPlay") and a.get("stats"):
+                    played.add(norm(a["athlete"]["displayName"]))
+    return played
 
 
 def player_stats():
@@ -354,6 +371,8 @@ def main():
         f_cbs, f_rw = ex.submit(cbs_injuries), ex.submit(rotowire)
         f_an = ex.submit(action_network)
         sched = {k: v.result() for k, v in f_sched.items()}
+        f_recent = {tid: ex.submit(recent_players, tid, sched[tid]) for tid in team_ids}
+        recent = {k: v.result() for k, v in f_recent.items()}
         ps = f_ps.result()
         ei = f_ei.result()
         errors = {}
@@ -432,6 +451,11 @@ def main():
                         status = status if status.lower().startswith(rw_status.lower()) else f"{status} / RW:{rw_status}"
                 w, baked = injury_weight(status, m.get("espn", {}).get("date", ""),
                                          season.get("n"), st.get("gp"))
+                # 최근 3경기에 뛰었다면 새 결장 → 최근 성적에 반영 안 됨
+                if recent.get(tm["id"]) and key in recent[tm["id"]]:
+                    baked = False
+                elif recent.get(tm["id"]) and w >= 0.75 and key not in recent[tm["id"]]:
+                    baked = True
                 val = st.get("eff", 3.0) * 0.2  # 대체선수 대비 점수 영향 (휴리스틱)
                 imp = round(val * w, 2)
                 if baked:
