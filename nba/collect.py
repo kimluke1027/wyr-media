@@ -12,6 +12,7 @@
 데이터 소스
     ESPN API   : 일정, DraftKings 배당(오픈/현재), 팀 기록, 선수 시즌 기록, 결장 리포트
     CBS Sports : 결장 리포트(교차 확인)
+    Action Network : 북별 소수점 배당(DK/FanDuel/BetMGM/bet365/BetRivers/Fanatics), 기준점 라인
     Rotowire   : 예상/확정 라인업, 출전 확률(MAY NOT PLAY)
 """
 import json
@@ -186,6 +187,86 @@ def rotowire():
     return out
 
 
+SPORTSBOOKS = {"DK NJ": "DraftKings", "FanDuel NJ": "FanDuel", "BetMGM NJ": "BetMGM",
+               "bet365 NJ": "bet365", "BetRivers NJ": "BetRivers", "Fanatics NJ": "Fanatics"}
+
+
+def action_network():
+    """북별 소수점 배당 (머니라인/핸디캡/언더오버). 팀 닉네임 → {books, consensus, open}"""
+    h = get("https://www.actionnetwork.com/nba/odds", as_json=False)
+    d = json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', h, re.S).group(1))
+    pp = d["props"]["pageProps"]
+    names = {k: v.get("display_name", k) for k, v in pp["allBooks"].items()}
+    out = {}
+    for g in pp["scoreboardResponse"]["games"]:
+        teams = {t["id"]: t for t in g["teams"]}
+        home, away = teams[g["home_team_id"]], teams[g["away_team_id"]]
+        side_of = {g["home_team_id"]: "home", g["away_team_id"]: "away"}
+        books = {}
+        for bk, m in g.get("markets", {}).items():
+            ev = m.get("event", {})
+            rec = {}
+            for o in ev.get("moneyline", []):
+                rec[f"ml_{side_of.get(o.get('team_id'), o['side'])}"] = round(o["decimal_odds"], 2)
+            for o in ev.get("spread", []):
+                sd = side_of.get(o.get("team_id"), o["side"])
+                rec[f"sp_{sd}"] = (o["value"], round(o["decimal_odds"], 2))
+            for o in ev.get("total", []):
+                rec[f"tot_{o['side']}"] = (o["value"], round(o["decimal_odds"], 2))
+            books[names.get(bk, bk)] = rec
+        key = (away["full_name"].split()[-1], home["full_name"].split()[-1])
+        out[key] = books
+    return out
+
+
+def balanced(books, a_key, b_key):
+    """북들 중 양쪽 배당이 가장 비슷한(=기준점) 라인. 반환: (line, a_odds, b_odds, book)"""
+    best = None
+    for bk, r in books.items():
+        if bk not in SPORTSBOOKS or a_key not in r or b_key not in r:
+            continue
+        (la, oa), (_, ob) = r[a_key], r[b_key]
+        score = abs(oa - ob)
+        if best is None or score < best[0]:
+            best = (score, la, oa, ob, SPORTSBOOKS[bk])
+    return best[1:] if best else None
+
+
+def summarize_odds(books):
+    if not books:
+        return None
+    sb = {SPORTSBOOKS[k]: v for k, v in books.items() if k in SPORTSBOOKS}
+    res = {"by_book": sb, "consensus": books.get("Consensus"), "open": books.get("Open")}
+    for side in ("home", "away"):
+        prices = [(v[f"ml_{side}"], k) for k, v in sb.items() if f"ml_{side}" in v]
+        if prices:
+            res[f"ml_{side}_best"] = max(prices)
+            res[f"ml_{side}_median"] = sorted(p for p, _ in prices)[len(prices) // 2]
+    res["total_main"] = balanced(books, "tot_over", "tot_under")
+    res["spread_main"] = balanced(books, "sp_home", "sp_away")
+    return res
+
+
+def pattern(games, n=6):
+    """최근 흐름: N연승/N연패/퐁당퐁당 + 최근 결과열 (오래된→최근)"""
+    seq = ["승" if g["win"] else "패" for g in games[-n:]]
+    if not seq:
+        return {}
+    k = 1
+    while k < len(seq) and seq[-1 - k] == seq[-1]:
+        k += 1
+    alt = 1
+    while alt < len(seq) and seq[-1 - alt] != seq[-alt]:
+        alt += 1
+    if k >= 2:
+        label = f"{k}연{seq[-1]}"
+    elif alt >= 4:
+        label = f"퐁당퐁당({alt}경기)"
+    else:
+        label = f"1{seq[-1]}"
+    return {"label": label, "seq": "".join(seq)}
+
+
 # ---------------- 분석 ----------------
 def form(games, n=10):
     g = games[-n:]
@@ -244,6 +325,7 @@ def main():
         f_sched = {tid: ex.submit(team_schedule, tid) for tid in team_ids}
         f_ps, f_ei = ex.submit(player_stats), ex.submit(espn_injuries)
         f_cbs, f_rw = ex.submit(cbs_injuries), ex.submit(rotowire)
+        f_an = ex.submit(action_network)
         sched = {k: v.result() for k, v in f_sched.items()}
         ps = f_ps.result()
         ei = f_ei.result()
@@ -256,6 +338,10 @@ def main():
             rw = f_rw.result()
         except Exception as e:  # noqa: BLE001
             rw, errors["rotowire"] = {}, str(e)
+        try:
+            an = f_an.result()
+        except Exception as e:  # noqa: BLE001
+            an, errors["actionnetwork"] = {}, str(e)
 
     games_out = []
     for e in sorted(events, key=lambda x: x["date"]):
@@ -332,7 +418,7 @@ def main():
             rating = W_SEASON * season.get("diff", 0) + W_L10 * l10.get("diff", 0)
             g["teams"][side] = {
                 "abbr": tm["abbreviation"], "name": tm["displayName"], "nick": tm["name"],
-                "records": recs, "season": season, "l10": l10,
+                "records": recs, "season": season, "l10": l10, "pattern": pattern(games),
                 "rest_days": rest, "b2b": b2b, "rating": round(rating, 2),
                 "injuries": inj_list, "inj_impact_new": round(impact_now, 2),
                 "inj_impact_baked": round(impact_baked, 2),
@@ -374,6 +460,7 @@ def main():
             "p_home_cover": round(phi((margin + line) / MARGIN_SD), 3) if line is not None else None,
             "p_over": round(1 - phi((ou - total) / TOTAL_SD), 3) if ou else None,
         }
+        g["books"] = summarize_odds(an.get((a["nick"], h["nick"]), {}))
         games_out.append(g)
 
     OUT.mkdir(exist_ok=True)
@@ -395,8 +482,23 @@ def render(res):
         L.append(f"- 배당({o['book']}): {o['details']} | O/U {o['total']} (오픈 {o['total_open']}) | "
                  f"ML {a['abbr']} {o['ml_away']} (오픈 {o['ml_away_open']}) / {h['abbr']} {o['ml_home']} (오픈 {o['ml_home_open']}) | "
                  f"홈 스프레드 오픈 {o['spread_home_open']}")
+        b = g.get("books")
+        if b:
+            def ml(side):
+                return f"{b.get(f'ml_{side}_median', '-')} (최고 {b[f'ml_{side}_best'][0]} {b[f'ml_{side}_best'][1]})" if f"ml_{side}_best" in b else "-"
+            tm, spm = b.get("total_main"), b.get("spread_main")
+            L.append(f"- **소수점 배당(북 중앙값)**: {a['abbr']} {ml('away')} / {h['abbr']} {ml('home')}")
+            if tm:
+                L.append(f"- **언더오버 기준점**: {tm[0]} (오버 {tm[1]} / 언더 {tm[2]}, {tm[3]})")
+            if spm:
+                L.append(f"- **핸디캡 기준점**: {h['abbr']} {spm[0]:+g} ({h['abbr']} {spm[1]} / {a['abbr']} {spm[2]}, {spm[3]})")
+            L.append("  - 북별: " + " | ".join(
+                f"{k} {v.get('ml_away','-')}/{v.get('ml_home','-')} O/U {v.get('tot_over',('-',))[0]}"
+                for k, v in b["by_book"].items()))
         for side, t in (("원정", a), ("홈", h)):
             s, l = t["season"], t["l10"]
+            pt = t.get("pattern", {})
+            L.append(f"- {side} {t['abbr']} 최근 흐름: **{pt.get('label')}** (최근 {pt.get('seq')})")
             L.append(f"- **{side} {t['name']}** {t['records']} | 시즌 득실 {s.get('pf',0):.1f}-{s.get('pa',0):.1f} "
                      f"({s.get('diff',0):+.1f}) | L10 {l.get('w')}-{l.get('l')} {l.get('pf',0):.1f}-{l.get('pa',0):.1f} "
                      f"({l.get('diff',0):+.1f}) {l.get('streak')} | 휴식 {t['rest_days']}일{' **B2B**' if t['b2b'] else ''} | "
