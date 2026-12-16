@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""NBA 데일리 브리핑용 데이터 수집 + 기본 모델.
+
+사용법:
+    python3 nba/collect.py            # 미국 동부시간 기준 오늘 경기
+    python3 nba/collect.py 20261216   # 특정 날짜(미국 날짜)
+
+출력:
+    nba/data/YYYYMMDD.json  - 원자료 + 모델 계산값
+    nba/data/YYYYMMDD.md    - Claude가 읽고 분석에 쓰는 데이터 시트
+
+데이터 소스
+    ESPN API   : 일정, DraftKings 배당(오픈/현재), 팀 기록, 선수 시즌 기록, 결장 리포트
+    CBS Sports : 결장 리포트(교차 확인)
+    Rotowire   : 예상/확정 라인업, 출전 확률(MAY NOT PLAY)
+"""
+import json
+import math
+import re
+import sys
+import html as htmllib
+import unicodedata
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo("America/New_York")
+KST = ZoneInfo("Asia/Seoul")
+ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+UA = {"User-Agent": "Mozilla/5.0 (nba-daily-brief)"}
+OUT = Path(__file__).resolve().parent / "data"
+
+# ---- 모델 파라미터 (휴리스틱, 필요시 조정) ----
+HOME_ADV = 2.0          # 홈 코트 어드밴티지 (점)
+B2B_PEN = 1.5           # 백투백 페널티
+ROAD_B2B_EXTRA = 0.5    # 원정 백투백 추가 페널티
+REST_BONUS = 0.5        # 2일 이상 휴식 vs 상대 1일 이하
+W_SEASON, W_L10 = 0.6, 0.4
+SHRINK = 0.75          # 레이팅 차이를 평균 쪽으로 수축 (득실차 과대평가 보정)
+MARGIN_SD = 12.0        # 점수차 표준편차
+TOTAL_SD = 18.0         # 총점 표준편차
+STATUS_W = {"out": 1.0, "doubtful": 0.75, "questionable": 0.4,
+            "game time decision": 0.5, "day-to-day": 0.25, "probable": 0.1}
+
+
+def get(url, as_json=True):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = r.read().decode("utf-8", "replace")
+    return json.loads(data) if as_json else data
+
+
+def norm(name):
+    name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    name = re.sub(r"\b(jr|sr|ii|iii|iv)\b\.?", "", name.lower())
+    return re.sub(r"[^a-z]", "", name)
+
+
+def phi(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def american_to_prob(o):
+    try:
+        o = float(str(o).replace("+", ""))
+    except (TypeError, ValueError):
+        return None
+    return 100 / (o + 100) if o > 0 else -o / (-o + 100)
+
+
+def prob_to_american(p):
+    if p <= 0 or p >= 1:
+        return None
+    return f"-{round(p / (1 - p) * 100)}" if p >= 0.5 else f"+{round((1 - p) / p * 100)}"
+
+
+# ---------------- 수집 ----------------
+def scoreboard(d):
+    return get(f"{ESPN}/scoreboard?dates={d}")["events"]
+
+
+def team_schedule(tid):
+    evs = get(f"{ESPN}/teams/{tid}/schedule")["events"]
+    games = []
+    for e in evs:
+        c = e["competitions"][0]
+        if not c["status"]["type"]["completed"] or e.get("seasonType", {}).get("type") != 2:
+            continue
+        me = next(t for t in c["competitors"] if t["team"]["id"] == str(tid))
+        op = next(t for t in c["competitors"] if t["team"]["id"] != str(tid))
+        pf, pa = float(me["score"]["value"]), float(op["score"]["value"])
+        games.append({"date": e["date"], "home": me["homeAway"] == "home",
+                      "opp": op["team"]["abbreviation"], "pf": pf, "pa": pa, "win": pf > pa})
+    games.sort(key=lambda g: g["date"])
+    return games
+
+
+def player_stats():
+    d = get("https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/"
+            "statistics/byathlete?limit=1000&isqualified=false")
+    cats = {c["name"]: c["names"] for c in d["categories"]}
+    out = {}
+    for a in d["athletes"]:
+        s = {}
+        for c in a["categories"]:
+            for k, v in zip(cats[c["name"]], c["totals"]):
+                try:
+                    s[k] = float(v)
+                except ValueError:
+                    pass
+        ath = a["athlete"]
+        eff = (s.get("avgPoints", 0) + s.get("avgRebounds", 0) * 0.5 + s.get("avgAssists", 0)
+               + s.get("avgSteals", 0) + s.get("avgBlocks", 0) - s.get("avgTurnovers", 0)
+               - 0.5 * (s.get("avgFieldGoalsAttempted", 0) - s.get("avgFieldGoalsMade", 0)))
+        out[norm(ath["displayName"])] = {
+            "name": ath["displayName"], "team": ath.get("teamShortName"),
+            "gp": s.get("gamesPlayed", 0), "min": s.get("avgMinutes", 0),
+            "pts": s.get("avgPoints", 0), "reb": s.get("avgRebounds", 0),
+            "ast": s.get("avgAssists", 0), "eff": round(eff, 1),
+        }
+    return out
+
+
+def espn_injuries():
+    d = get(f"{ESPN}/injuries")
+    out = {}
+    for t in d["injuries"]:
+        lst = []
+        for i in t["injuries"]:
+            lst.append({"name": i["athlete"]["displayName"], "status": i.get("status", ""),
+                        "date": i.get("date", ""), "note": i.get("shortComment", ""),
+                        "detail": (i.get("details") or {}).get("type", "")})
+        out[t["displayName"]] = lst
+    return out
+
+
+def strip(s):
+    return re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def cbs_injuries():
+    h = get("https://www.cbssports.com/nba/injuries/", as_json=False)
+    out = {}
+    blocks = re.split(r'TableBase-title', h)[1:]
+    for b in blocks:
+        m = re.search(r'class="TeamName"><a[^>]*>([^<]+)', b[:3000])
+        if not m:
+            continue
+        team = strip(m.group(1))
+        rows = re.findall(r"<tr[^>]*TableBase-bodyTr[^>]*>(.*?)</tr>", b, re.S)
+        lst = []
+        for r in rows:
+            tds = re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)
+            if len(tds) < 5:
+                continue
+            longname = re.findall(r'CellPlayerName--long[^>]*>(.*?)</span>', tds[0], re.S)
+            name = strip(longname[0]) if longname else strip(tds[0])
+            lst.append({"name": name, "updated": strip(tds[2]), "injury": strip(tds[3]),
+                        "status": strip(tds[4])})
+        out[team] = lst
+    return out
+
+
+def rotowire():
+    h = get("https://www.rotowire.com/basketball/nba-lineups.php", as_json=False)
+    out = {}
+    for g in re.split(r'<div class="lineup is-nba', h)[1:]:
+        names = re.findall(r'lineup__mteam is-(visit|home)[^>]*>\s*([^<]+?)\s*<span', g)
+        lists = re.findall(r'<ul class="lineup__list is-(visit|home)">(.*?)</ul>', g, re.S)
+        for side, body in lists:
+            nick = next((n for s, n in names if s == side), None)
+            if not nick:
+                continue
+            status = "confirmed" if "is-confirmed" in body else "expected"
+            starters, mnp = [], []
+            parts = body.split("MAY NOT PLAY")
+            for idx, part in enumerate(parts):
+                for pct, title, inj in re.findall(
+                        r'lineup__player is-pct-play-(\d+).*?<a title="([^"]+)".*?</a>\s*(?:<span class="lineup__inj">([^<]*)</span>)?',
+                        part, re.S):
+                    rec = {"name": htmllib.unescape(title), "pct": int(pct), "tag": inj}
+                    (starters if idx == 0 else mnp).append(rec)
+            out[nick.strip()] = {"lineup": status, "starters": starters, "may_not_play": mnp}
+    return out
+
+
+# ---------------- 분석 ----------------
+def form(games, n=10):
+    g = games[-n:]
+    if not g:
+        return {}
+    streak, last = 0, g[-1]["win"]
+    for x in reversed(games):
+        if x["win"] != last:
+            break
+        streak += 1
+    return {"n": len(g), "w": sum(x["win"] for x in g), "l": sum(not x["win"] for x in g),
+            "pf": sum(x["pf"] for x in g) / len(g), "pa": sum(x["pa"] for x in g) / len(g),
+            "diff": sum(x["pf"] - x["pa"] for x in g) / len(g),
+            "streak": ("W" if last else "L") + str(streak)}
+
+
+def rest_info(games, tip_utc):
+    if not games:
+        return None, False
+    last = datetime.fromisoformat(games[-1]["date"].replace("Z", "+00:00"))
+    days = (tip_utc.astimezone(ET).date() - last.astimezone(ET).date()).days
+    return days, days == 1
+
+
+def injury_weight(status, inj_date, team_gp, player_gp):
+    w = 0.0
+    s = status.lower()
+    for k, v in STATUS_W.items():
+        if k in s:
+            w = max(w, v)
+    # 장기 결장은 이미 최근 팀 성적에 반영 → 영향 축소
+    baked = False
+    if inj_date:
+        try:
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(inj_date.replace("Z", "+00:00"))).days
+        except ValueError:
+            age = 0
+        if age >= 14 and w >= 0.75:
+            baked = True
+    # 이번 시즌 5경기 이상 빠졌다면 대부분 최근 결장 → 최근 성적(L10)에 이미 반영
+    if team_gp and team_gp - (player_gp or 0) >= 5 and w >= 0.75:
+        baked = True
+    return w, baked
+
+
+def main():
+    date = sys.argv[1] if len(sys.argv) > 1 else datetime.now(ET).strftime("%Y%m%d")
+    prev = (datetime.strptime(date, "%Y%m%d") - timedelta(days=1)).strftime("%Y%m%d")
+    events = scoreboard(date)
+    if not events:
+        print(f"{date}: 경기 없음")
+        return
+    team_ids = {t["team"]["id"] for e in events for t in e["competitions"][0]["competitors"]}
+
+    with ThreadPoolExecutor(12) as ex:
+        f_sched = {tid: ex.submit(team_schedule, tid) for tid in team_ids}
+        f_ps, f_ei = ex.submit(player_stats), ex.submit(espn_injuries)
+        f_cbs, f_rw = ex.submit(cbs_injuries), ex.submit(rotowire)
+        sched = {k: v.result() for k, v in f_sched.items()}
+        ps = f_ps.result()
+        ei = f_ei.result()
+        errors = {}
+        try:
+            cbs = f_cbs.result()
+        except Exception as e:  # noqa: BLE001
+            cbs, errors["cbs"] = {}, str(e)
+        try:
+            rw = f_rw.result()
+        except Exception as e:  # noqa: BLE001
+            rw, errors["rotowire"] = {}, str(e)
+
+    games_out = []
+    for e in sorted(events, key=lambda x: x["date"]):
+        c = e["competitions"][0]
+        tip = datetime.fromisoformat(e["date"].replace("Z", "+00:00"))
+        odds = (c.get("odds") or [{}])[0]
+        g = {"id": e["id"], "name": e["name"], "status": e["status"]["type"]["description"],
+             "tip_kst": tip.astimezone(KST).strftime("%m/%d %H:%M"),
+             "tip_et": tip.astimezone(ET).strftime("%m/%d %I:%M %p"),
+             "venue": c.get("venue", {}).get("fullName"),
+             "broadcast": ", ".join(n for b in c.get("broadcasts", []) for n in b.get("names", [])),
+             "teams": {}}
+        ml = odds.get("moneyline", {})
+        sp = odds.get("pointSpread", {})
+        tot = odds.get("total", {})
+        g["odds"] = {
+            "book": odds.get("provider", {}).get("name"), "details": odds.get("details"),
+            "spread_home": odds.get("spread"), "total": odds.get("overUnder"),
+            "ml_home": ml.get("home", {}).get("close", {}).get("odds"),
+            "ml_away": ml.get("away", {}).get("close", {}).get("odds"),
+            "ml_home_open": ml.get("home", {}).get("open", {}).get("odds"),
+            "ml_away_open": ml.get("away", {}).get("open", {}).get("odds"),
+            "spread_home_open": sp.get("home", {}).get("open", {}).get("line"),
+            "spread_home_odds": sp.get("home", {}).get("close", {}).get("odds"),
+            "spread_away_odds": sp.get("away", {}).get("close", {}).get("odds"),
+            "total_open": (tot.get("over", {}).get("open", {}).get("line") or "").lstrip("ou") or None,
+            "over_odds": tot.get("over", {}).get("close", {}).get("odds"),
+            "under_odds": tot.get("under", {}).get("close", {}).get("odds"),
+        }
+        for t in c["competitors"]:
+            tm = t["team"]
+            side = t["homeAway"]
+            games = sched.get(tm["id"], [])
+            recs = {r.get("type", r.get("name")): r.get("summary") for r in t.get("records", [])}
+            rest, b2b = rest_info(games, tip)
+            season = form(games, 999)
+            l10 = form(games, 10)
+            # 결장 병합
+            espn_list = ei.get(tm["displayName"], [])
+            cbs_key = next((k for k in cbs if k and (
+                tm["displayName"].startswith(k.replace("Golden St.", "Golden State"))
+                or (k.startswith("L.A.") and k.split()[-1] == tm["name"]))), None)
+            cbs_list = cbs.get(cbs_key, []) if cbs_key else []
+            rw_team = rw.get(tm["name"], {})
+            merged = {}
+            for i in espn_list:
+                merged.setdefault(norm(i["name"]), {"name": i["name"]})["espn"] = i
+            for i in cbs_list:
+                merged.setdefault(norm(i["name"]), {"name": i["name"]})["cbs"] = i
+            for i in rw_team.get("may_not_play", []):
+                merged.setdefault(norm(i["name"]), {"name": i["name"]})["rotowire"] = i
+            inj_list, impact_now, impact_baked = [], 0.0, 0.0
+            for key, m in merged.items():
+                st = ps.get(key, {})
+                status = (m.get("espn", {}).get("status") or m.get("cbs", {}).get("status")
+                          or m.get("rotowire", {}).get("tag") or "")
+                if "rotowire" in m:  # 가장 최신 소스 우선 반영
+                    pct = m["rotowire"]["pct"]
+                    rw_status = {0: "Out", 25: "Doubtful", 50: "Questionable", 75: "Probable"}.get(pct)
+                    if rw_status:
+                        status = status if status.lower().startswith(rw_status.lower()) else f"{status} / RW:{rw_status}"
+                w, baked = injury_weight(status, m.get("espn", {}).get("date", ""),
+                                         season.get("n"), st.get("gp"))
+                val = st.get("eff", 3.0) * 0.2  # 대체선수 대비 점수 영향 (휴리스틱)
+                imp = round(val * w, 2)
+                if baked:
+                    impact_baked += imp
+                else:
+                    impact_now += imp
+                inj_list.append({"name": m["name"], "status": status, "weight": w, "baked_in": baked,
+                                 "impact": imp, "stats": st,
+                                 "espn": m.get("espn"), "cbs": m.get("cbs"), "rotowire": m.get("rotowire")})
+            inj_list.sort(key=lambda x: -x["impact"])
+            rating = W_SEASON * season.get("diff", 0) + W_L10 * l10.get("diff", 0)
+            g["teams"][side] = {
+                "abbr": tm["abbreviation"], "name": tm["displayName"], "nick": tm["name"],
+                "records": recs, "season": season, "l10": l10,
+                "rest_days": rest, "b2b": b2b, "rating": round(rating, 2),
+                "injuries": inj_list, "inj_impact_new": round(impact_now, 2),
+                "inj_impact_baked": round(impact_baked, 2),
+                "lineup": rw_team.get("lineup"), "starters": rw_team.get("starters", []),
+            }
+        h, a = g["teams"]["home"], g["teams"]["away"]
+        adj = {"home_adv": HOME_ADV}
+        for side, sign in (("home", 1), ("away", -1)):
+            t = g["teams"][side]
+            if t["b2b"]:
+                adj[f"{side}_b2b"] = -sign * (B2B_PEN + (ROAD_B2B_EXTRA if side == "away" else 0))
+            adj[f"{side}_inj"] = -sign * t["inj_impact_new"]
+        if (h["rest_days"] or 0) >= 2 and (a["rest_days"] or 9) <= 1:
+            adj["rest"] = REST_BONUS
+        if (a["rest_days"] or 0) >= 2 and (h["rest_days"] or 9) <= 1:
+            adj["rest"] = -REST_BONUS
+        margin = SHRINK * (h["rating"] - a["rating"]) + sum(adj.values())  # 홈 기준
+        # 총점: 각 팀 득점 = (자기 득점 + 상대 실점)/2, 시즌/최근 가중
+        def pts(off, de):
+            o = W_SEASON * off["season"].get("pf", 112) + W_L10 * off["l10"].get("pf", 112)
+            d = W_SEASON * de["season"].get("pa", 112) + W_L10 * de["l10"].get("pa", 112)
+            return (o + d) / 2
+        total = pts(h, a) + pts(a, h) - 0.5 * (h["inj_impact_new"] + a["inj_impact_new"])
+        if h["b2b"] or a["b2b"]:
+            total -= 1.0
+        hp = phi(margin / MARGIN_SD)
+        mh, ma = american_to_prob(g["odds"]["ml_home"]), american_to_prob(g["odds"]["ml_away"])
+        mkt = mh / (mh + ma) if mh and ma else None
+        line = g["odds"]["spread_home"]
+        ou = g["odds"]["total"]
+        g["model"] = {
+            "adjustments": {k: round(v, 2) for k, v in adj.items()},
+            "margin_home": round(margin, 1), "total": round(total, 1),
+            "score": {"home": round((total + margin) / 2), "away": round((total - margin) / 2)},
+            "p_home": round(hp, 3), "fair_ml_home": prob_to_american(hp),
+            "fair_ml_away": prob_to_american(1 - hp),
+            "market_p_home_novig": round(mkt, 3) if mkt else None,
+            "edge_home": round(hp - mkt, 3) if mkt else None,
+            "p_home_cover": round(phi((margin + line) / MARGIN_SD), 3) if line is not None else None,
+            "p_over": round(1 - phi((ou - total) / TOTAL_SD), 3) if ou else None,
+        }
+        games_out.append(g)
+
+    OUT.mkdir(exist_ok=True)
+    res = {"date_us": date, "generated_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
+           "source_errors": errors, "games": games_out}
+    (OUT / f"{date}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    (OUT / f"{date}.md").write_text(render(res))
+    print(OUT / f"{date}.md")
+
+
+def render(res):
+    L = [f"# NBA 데이터 시트 — 미국 {res['date_us']} (생성 {res['generated_kst']} KST)", ""]
+    if res["source_errors"]:
+        L.append(f"⚠️ 소스 오류: {res['source_errors']}\n")
+    for g in res["games"]:
+        h, a, o, m = g["teams"]["home"], g["teams"]["away"], g["odds"], g["model"]
+        L.append(f"## {a['abbr']} @ {h['abbr']} — {g['tip_kst']} KST ({g['status']})")
+        L.append(f"- 경기장 {g['venue']} · 중계 {g['broadcast'] or '-'}")
+        L.append(f"- 배당({o['book']}): {o['details']} | O/U {o['total']} (오픈 {o['total_open']}) | "
+                 f"ML {a['abbr']} {o['ml_away']} (오픈 {o['ml_away_open']}) / {h['abbr']} {o['ml_home']} (오픈 {o['ml_home_open']}) | "
+                 f"홈 스프레드 오픈 {o['spread_home_open']}")
+        for side, t in (("원정", a), ("홈", h)):
+            s, l = t["season"], t["l10"]
+            L.append(f"- **{side} {t['name']}** {t['records']} | 시즌 득실 {s.get('pf',0):.1f}-{s.get('pa',0):.1f} "
+                     f"({s.get('diff',0):+.1f}) | L10 {l.get('w')}-{l.get('l')} {l.get('pf',0):.1f}-{l.get('pa',0):.1f} "
+                     f"({l.get('diff',0):+.1f}) {l.get('streak')} | 휴식 {t['rest_days']}일{' **B2B**' if t['b2b'] else ''} | "
+                     f"레이팅 {t['rating']:+.1f}")
+            L.append(f"  - 라인업({t['lineup']}): " + ", ".join(
+                f"{p['name']}{'('+p['tag']+')' if p['tag'] else ''}" for p in t["starters"]))
+            for i in t["injuries"]:
+                st = i["stats"]
+                src = "/".join(k.upper() for k in ("espn", "cbs", "rotowire") if i.get(k))
+                note = (i.get("espn") or {}).get("note") or (i.get("cbs") or {}).get("injury", "")
+                L.append(f"  - 결장 {i['name']} [{i['status']}] {st.get('pts',0):.1f}p/{st.get('reb',0):.1f}r/"
+                         f"{st.get('ast',0):.1f}a {st.get('min',0):.0f}분 GP{st.get('gp',0):.0f} | "
+                         f"영향 {i['impact']:.1f}{' (기반영)' if i['baked_in'] else ''} | {src} | {note[:160]}")
+            L.append(f"  - 결장 영향 합계: 신규 {t['inj_impact_new']:.1f}점 / 기반영 {t['inj_impact_baked']:.1f}점")
+        L.append(f"- **모델**: 조정 {m['adjustments']} → {h['abbr']} 기준 {m['margin_home']:+.1f}, "
+                 f"총점 {m['total']} (예상 {a['abbr']} {m['score']['away']}-{m['score']['home']} {h['abbr']}) | "
+                 f"홈승률 {m['p_home']:.1%} (시장 {m['market_p_home_novig']}) 엣지 {m['edge_home']} | "
+                 f"홈 커버 {m['p_home_cover']} | 오버 {m['p_over']}")
+        L.append("")
+    return "\n".join(L)
+
+
+if __name__ == "__main__":
+    main()
