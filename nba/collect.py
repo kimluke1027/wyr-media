@@ -247,6 +247,33 @@ def summarize_odds(books):
     return res
 
 
+def status_ko(status):
+    """여러 소스 상태 중 가장 최신(Rotowire) 우선으로 한국어 상태"""
+    s = status.lower()
+    rw = s.split("rw:")[-1] if "rw:" in s else s
+    for k, v in (("out", "결장"), ("doubtful", "결장 유력"), ("questionable", "미정"),
+                 ("game time", "미정"), ("probable", "출전 유력"), ("day-to-day", "미정")):
+        if k in rw:
+            return v
+    return "결장" if "expected to be out" in s else status
+
+
+def crit(value):
+    return "🔴" if value >= 4 else "🟠" if value >= 2 else "🟡" if value >= 1 else "⚪"
+
+
+def injury_line(t):
+    """결장 한 줄 요약: 영향 큰 순, 미미한 장기 결장은 생략"""
+    items = []
+    for i in sorted(t["injuries"], key=lambda x: -x["value"]):
+        if i["value"] < 1 or i["status_ko"] == "출전 유력":
+            continue
+        st = i["stats"]
+        tag = " (장기)" if i["baked_in"] else ""
+        items.append(f"{crit(i['value'])} {i['name']} {i['status_ko']}{tag} {st.get('pts', 0):.0f}점")
+    return ", ".join(items) or "없음"
+
+
 def pattern(games, n=6):
     """최근 흐름: N연승/N연패/퐁당퐁당 + 최근 결과열 (오래된→최근)"""
     seq = ["승" if g["win"] else "패" for g in games[-n:]]
@@ -412,6 +439,7 @@ def main():
                 else:
                     impact_now += imp
                 inj_list.append({"name": m["name"], "status": status, "weight": w, "baked_in": baked,
+                                 "value": round(val, 2), "status_ko": status_ko(status),
                                  "impact": imp, "stats": st,
                                  "espn": m.get("espn"), "cbs": m.get("cbs"), "rotowire": m.get("rotowire")})
             inj_list.sort(key=lambda x: -x["impact"])
@@ -499,6 +527,7 @@ def render(res):
             s, l = t["season"], t["l10"]
             pt = t.get("pattern", {})
             L.append(f"- {side} {t['abbr']} 최근 흐름: **{pt.get('label')}** (최근 {pt.get('seq')})")
+            L.append(f"- {side} {t['abbr']} 결장 요약: {injury_line(t)}")
             L.append(f"- **{side} {t['name']}** {t['records']} | 시즌 득실 {s.get('pf',0):.1f}-{s.get('pa',0):.1f} "
                      f"({s.get('diff',0):+.1f}) | L10 {l.get('w')}-{l.get('l')} {l.get('pf',0):.1f}-{l.get('pa',0):.1f} "
                      f"({l.get('diff',0):+.1f}) {l.get('streak')} | 휴식 {t['rest_days']}일{' **B2B**' if t['b2b'] else ''} | "
