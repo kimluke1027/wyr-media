@@ -516,8 +516,16 @@ def main():
         line = spm[0] if spm else g["odds"]["spread_home"]      # 홈 핸디캡 기준점
         ou = tmm[0] if tmm else g["odds"]["total"]              # 언더오버 기준점
         op = (books or {}).get("open") or {}
-        move_sp = round(line - op["sp_home"][0], 1) if line is not None and op.get("sp_home") else None
-        move_tot = round(ou - op["tot_over"][0], 1) if ou is not None and op.get("tot_over") else None
+        # 오픈: ESPN(DraftKings) 오픈 우선, 없으면 Action Network Open
+        def _f(x):
+            try:
+                return float(x)
+            except (TypeError, ValueError):
+                return None
+        open_sp = _f(g["odds"].get("spread_home_open")) or (op["sp_home"][0] if op.get("sp_home") else None)
+        open_tot = _f(g["odds"].get("total_open")) or (op["tot_over"][0] if op.get("tot_over") else None)
+        move_sp = round(line - open_sp, 1) if line is not None and open_sp is not None else None
+        move_tot = round(ou - open_tot, 1) if ou is not None and open_tot is not None else None
         mkt_margin = -line if line is not None else None
         fin_margin = margin if mkt_margin is None else MKT_W_MARGIN * mkt_margin + (1 - MKT_W_MARGIN) * margin
         total += TOTAL_BIAS
@@ -546,6 +554,17 @@ def main():
         g["pick"] = best_pick(g, h, a, books, line, ou, fin_margin, fin_total)
         games_out.append(g)
 
+    # 선수 경기 기록 축적 + 팀별 선수 폼
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import playerlog
+        playerlog.update()
+        prow = playerlog.load()
+        for g in games_out:
+            for t in g["teams"].values():
+                t["form_text"] = playerlog.form_text(t["abbr"], prow)
+    except Exception as e:  # noqa: BLE001
+        errors["playerlog"] = str(e)
     OUT.mkdir(exist_ok=True)
     res = {"date_us": date, "generated_kst": datetime.now(KST).strftime("%Y-%m-%d %H:%M"),
            "source_errors": errors, "games": games_out}
@@ -628,6 +647,9 @@ def render(res):
                          f"{st.get('ast',0):.1f}a {st.get('min',0):.0f}분 GP{st.get('gp',0):.0f} | "
                          f"영향 {i['impact']:.1f}{' (기반영)' if i['baked_in'] else ''} | {src} | {note[:160]}")
             L.append(f"  - 결장 영향 합계: 신규 {t['inj_impact_new']:.1f}점 / 기반영 {t['inj_impact_baked']:.1f}점")
+            if t.get("form_text"):
+                L.append("  - 선수/팀 폼 (nba/db 누적 기록):")
+                L.extend("    " + ln for ln in t["form_text"].splitlines())
         L.append(f"- **모델(원본)**: 조정 {m['adjustments']} → {h['abbr']} 기준 {m['raw_margin_home']:+.1f}, 총점 {m['raw_total']}")
         L.append(f"- **최종(시장 블렌드)**: {h['abbr']} 기준 {m['margin_home']:+.1f}, 총점 {m['total']} "
                  f"(예상 {a['abbr']} {m['score']['away']}-{m['score']['home']} {h['abbr']}) | 홈승률 {m['p_home']:.1%} "
