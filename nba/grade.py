@@ -34,10 +34,31 @@ def finals(date):
         c = e["competitions"][0]
         t = {x["homeAway"]: x for x in c["competitors"]}
         key = f"{t['away']['team']['abbreviation']}@{t['home']['team']['abbreviation']}"
-        out[key] = {"final": e["status"]["type"]["completed"],
+        out[key] = {"id": e["id"], "final": e["status"]["type"]["completed"],
                     "away": t["away"]["team"]["abbreviation"], "home": t["home"]["team"]["abbreviation"],
                     "as": int(t["away"]["score"] or 0), "hs": int(t["home"]["score"] or 0)}
     return out
+
+
+def closing_line(game_id):
+    """DraftKings 마감 라인 (홈 핸디캡, 총점)"""
+    try:
+        with urllib.request.urlopen(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={game_id}", timeout=30) as r:
+            pc = (json.load(r).get("pickcenter") or [{}])[0]
+        return pc.get("spread"), pc.get("overUnder")
+    except Exception:  # noqa: BLE001
+        return None, None
+
+
+def clv(p, g):
+    """내가 잡은 라인이 마감보다 몇 점 유리했나 (+면 이득)"""
+    sp, ou = closing_line(g["id"])
+    if p["type"] == "spread" and sp is not None:
+        close = sp if p["side"] == g["home"] else -sp
+        return close, round(p["line"] - close, 1)
+    if p["type"] == "total" and ou is not None:
+        return ou, round((ou - p["line"]) if p["side"] == "over" else (p["line"] - ou), 1)
+    return None, None
 
 
 def grade_pick(p, g):
@@ -69,11 +90,13 @@ def main():
             if "result" in p or not g or not g["final"]:
                 continue
             p["result"], p["profit"], p["score"] = grade_pick(p, g)
+            p["close_line"], p["clv"] = clv(p, g)
             changed = True
         if changed:
             f.write_text(json.dumps(d, ensure_ascii=False, indent=1))
 
     tot = defaultdict(lambda: [0, 0, 0, 0.0, 0.0])  # W L P profit staked
+    clvs = []
     for f in files:
         d = json.loads(f.read_text())
         day = [0, 0, 0, 0.0]
@@ -87,14 +110,19 @@ def main():
                 t[{"W": 0, "L": 1, "P": 2}[p["result"]]] += 1
                 t[3] += p["profit"]
                 t[4] += p.get("stars", 1)
+            if p.get("clv") is not None:
+                clvs.append(p["clv"])
             day[{"W": 0, "L": 1, "P": 2}[p["result"]]] += 1
             day[3] += p["profit"]
             mark = {"W": "✅", "L": "❌", "P": "➖"}[p["result"]]
-            lines.append(f"   {mark} {pick_str(p)}  → {p['score']} ({p['profit']:+.2f}u)")
+            c = f", 마감 {p['close_line']} CLV {p['clv']:+g}" if p.get("clv") is not None else ""
+            lines.append(f"   {mark} {pick_str(p)}  → {p['score']} ({p['profit']:+.2f}u{c})")
         print(f"[{d['date_us']}] {day[0]}승 {day[1]}패 {day[2]}무 {day[3]:+.2f}u")
         if "-v" in sys.argv:
             print("\n".join(lines))
     print("\n누적")
+    if clvs:
+        print(f"  CLV 평균 {sum(clvs) / len(clvs):+.2f}점 (마감보다 유리 {sum(c > 0 for c in clvs)}/{len(clvs)})")
     for k in ["all", "★2", "★1", "spread", "total", "ml"]:
         if k in tot:
             w, l, p, pr, st = tot[k]

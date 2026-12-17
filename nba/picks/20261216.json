@@ -12,7 +12,9 @@
    "stars": 1,
    "result": "L",
    "profit": -1,
-   "score": "LAC 86 - 109 CHA"
+   "score": "LAC 86 - 109 CHA",
+   "close_line": 209.5,
+   "clv": -1.5
   },
   {
    "game": "GS@IND",
@@ -23,7 +25,9 @@
    "stars": 1,
    "result": "L",
    "profit": -1,
-   "score": "GS 106 - 129 IND"
+   "score": "GS 106 - 129 IND",
+   "close_line": 225.5,
+   "clv": 1.0
   },
   {
    "game": "CLE@ORL",
@@ -34,7 +38,9 @@
    "stars": 1,
    "result": "L",
    "profit": -1,
-   "score": "CLE 130 - 112 ORL"
+   "score": "CLE 130 - 112 ORL",
+   "close_line": -2.5,
+   "clv": 0.0
   },
   {
    "game": "DAL@BKN",
@@ -45,7 +51,9 @@
    "stars": 1,
    "result": "L",
    "profit": -1,
-   "score": "DAL 124 - 118 BKN"
+   "score": "DAL 124 - 118 BKN",
+   "close_line": 4.5,
+   "clv": 0.0
   },
   {
    "game": "SA@TOR",
@@ -56,7 +64,9 @@
    "stars": 2,
    "result": "L",
    "profit": -2,
-   "score": "SA 106 - 93 TOR"
+   "score": "SA 106 - 93 TOR",
+   "close_line": 2.5,
+   "clv": -1.0
   },
   {
    "game": "UTAH@CHI",
@@ -67,7 +77,9 @@
    "stars": 2,
    "result": "W",
    "profit": 1.86,
-   "score": "UTAH 96 - 131 CHI"
+   "score": "UTAH 96 - 131 CHI",
+   "close_line": -1.5,
+   "clv": 2.0
   },
   {
    "game": "MIA@MEM",
@@ -78,7 +90,9 @@
    "stars": 1,
    "result": "W",
    "profit": 0.92,
-   "score": "MIA 106 - 113 MEM"
+   "score": "MIA 106 - 113 MEM",
+   "close_line": 1.5,
+   "clv": 0.0
   },
   {
    "game": "NY@NO",
@@ -89,7 +103,9 @@
    "stars": 2,
    "result": "W",
    "profit": 1.82,
-   "score": "NY 114 - 113 NO"
+   "score": "NY 114 - 113 NO",
+   "close_line": 6.5,
+   "clv": 0.0
   },
   {
    "game": "SAC@OKC",
@@ -100,7 +116,9 @@
    "stars": 1,
    "result": "W",
    "profit": 0.91,
-   "score": "SAC 102 - 113 OKC"
+   "score": "SAC 102 - 113 OKC",
+   "close_line": 15.5,
+   "clv": -1.0
   },
   {
    "game": "MIL@HOU",
@@ -111,7 +129,9 @@
    "stars": 1,
    "result": "L",
    "profit": -1,
-   "score": "MIL 111 - 122 HOU"
+   "score": "MIL 111 - 122 HOU",
+   "close_line": 231.5,
+   "clv": 0.0
   }
  ]
 }

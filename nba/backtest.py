@@ -22,7 +22,7 @@ import numpy as np
 
 ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
 CACHE = Path(__file__).resolve().parent / "data" / "cache"
-SEASON_START = "20261020"
+SEASON_STARTS = ["20251021", "20261020"]   # 2025-26, 2026-27 시즌
 
 
 def get(url):
@@ -32,12 +32,18 @@ def get(url):
 
 
 def cached(name, url):
+    """경기 요약에서 필요한 부분(박스스코어 선수, 배당)만 저장"""
     p = CACHE / name
     if p.exists():
-        return json.loads(p.read_text())
-    d = get(url)
-    p.write_text(json.dumps(d))
-    return d
+        d = json.loads(p.read_text())
+        if "plays" not in d:
+            return d
+    else:
+        d = get(url)
+    slim = {"pickcenter": d.get("pickcenter"),
+            "boxscore": {"players": d.get("boxscore", {}).get("players", [])}}
+    p.write_text(json.dumps(slim))
+    return slim
 
 
 def daterange(a, b):
@@ -57,13 +63,13 @@ def american_to_prob(o):
 
 def load_games(end):
     CACHE.mkdir(parents=True, exist_ok=True)
-    dates = list(daterange(SEASON_START, end))
+    dates = [d for d in daterange(SEASON_STARTS[0], end) if not ("20260420" <= d < SEASON_STARTS[1])]
     with ThreadPoolExecutor(16) as ex:
         boards = list(ex.map(lambda d: (d, get(f"{ESPN}/scoreboard?dates={d}")), dates))
     evs = []
     for d, b in boards:
         for e in b["events"]:
-            if e["status"]["type"]["completed"] and e.get("season", {}).get("type", 2) == 2:
+            if e["status"]["type"]["completed"] and e.get("season", {}).get("type") == 2:
                 evs.append((d, e))
 
     def summ(item):
@@ -76,7 +82,7 @@ def load_games(end):
     for d, e, s in rows:
         c = e["competitions"][0]
         t = {x["homeAway"]: x for x in c["competitors"]}
-        g = {"id": e["id"], "date": d, "ts": e["date"],
+        g = {"id": e["id"], "date": d, "ts": e["date"], "season": e["season"]["year"],
              "home": t["home"]["team"]["id"], "away": t["away"]["team"]["id"],
              "ha": t["home"]["team"]["abbreviation"], "aa": t["away"]["team"]["abbreviation"],
              "hs": int(t["home"]["score"]), "as": int(t["away"]["score"]), "players": {}}
@@ -121,8 +127,9 @@ def build_features(games):
     for g in games:
         row = {"g": g}
         ok = True
+        sk = g["season"]
         for side, tid, opp in (("h", g["home"], g["away"]), ("a", g["away"], g["home"])):
-            H = hist[tid]
+            H = hist[(sk, tid)]
             if len(H) < 8:
                 ok = False
                 break
@@ -141,12 +148,12 @@ def build_features(games):
             inj = 0.0
             ret = 0.0
             for pid in recent - playing:
-                gp, se = pstat[pid]
+                gp, se = pstat[(sk, pid)]
                 if gp >= 3:
                     inj += max(0.0, se / gp) * 0.2
             # 장기 결장 후 복귀 (최근 3경기 미출전, 이번 출전, 시즌 5경기 이상)
             for pid in playing - recent:
-                gp, se = pstat[pid]
+                gp, se = pstat[(sk, pid)]
                 if gp >= 5:
                     ret += max(0.0, se / gp) * 0.2
             row[f"{side}_inj"] = inj
@@ -155,10 +162,10 @@ def build_features(games):
             feats.append(row)
         for tid, opp, pf, pa in ((g["home"], g["away"], g["hs"], g["as"]), (g["away"], g["home"], g["as"], g["hs"])):
             pl = g["players"].get(tid, {})
-            hist[tid].append((g["ts"], pf, pa, set(pl)))
+            hist[(sk, tid)].append((g["ts"], pf, pa, set(pl)))
             for pid, r in pl.items():
-                pstat[pid][0] += 1
-                pstat[pid][1] += eff(r)
+                pstat[(sk, pid)][0] += 1
+                pstat[(sk, pid)][1] += eff(r)
     return feats
 
 
