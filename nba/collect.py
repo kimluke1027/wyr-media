@@ -45,8 +45,12 @@ TOTAL_SD = 18.0         # 총점 표준편차
 # 복기(12/16): 미정 스타 6명 전원 출전 → 미정 가중치 하향
 STATUS_W = {"out": 1.0, "doubtful": 0.7, "questionable": 0.2,
             "game time decision": 0.25, "day-to-day": 0.15, "probable": 0.05}
-MKT_W_MARGIN = 0.5      # 최종 점수차 = 시장 50% + 모델 50%
-MKT_W_TOTAL = 0.6       # 최종 총점 = 시장 60% + 모델 40% (모델 총점 저평가 경향)
+# 백테스트(11/16~12/16, 199경기): 모델은 마감 라인에 정보를 거의 더하지 못함
+#   점수차 상관 -0.01, 총점 상관 -0.12 → 시장 비중을 크게 올림
+MKT_W_MARGIN = 0.8      # 최종 점수차 = 시장 80% + 모델 20%
+MKT_W_TOTAL = 0.9       # 최종 총점 = 시장 90% + 모델 10%
+TOTAL_BIAS = 1.7        # 모델 총점이 실제보다 평균 1.7점 낮음
+BIG_DOG = 8.0           # 시즌 8점+ 언더독 커버 57-33 (63%)
 EDGE_WARN = 5.0         # 모델-시장 차이가 이보다 크면 모델 의심 (★★ 금지)
 MOVE_WARN = 1.5         # 오픈 대비 라인 이동 경고 기준
 MULTI_STAR = 1.25       # 비중 4점 이상 신규 결장 2명+ → 영향 가중
@@ -516,6 +520,7 @@ def main():
         move_tot = round(ou - op["tot_over"][0], 1) if ou is not None and op.get("tot_over") else None
         mkt_margin = -line if line is not None else None
         fin_margin = margin if mkt_margin is None else MKT_W_MARGIN * mkt_margin + (1 - MKT_W_MARGIN) * margin
+        total += TOTAL_BIAS
         fin_total = total if ou is None else MKT_W_TOTAL * ou + (1 - MKT_W_TOTAL) * total
         hp = phi(fin_margin / MARGIN_SD)
         mh, ma = american_to_prob(g["odds"]["ml_home"]), american_to_prob(g["odds"]["ml_away"])
@@ -525,6 +530,9 @@ def main():
             flags.append(f"점수차 모델-시장 {margin - mkt_margin:+.1f} (모델 의심)")
         if ou is not None and abs(total - ou) > EDGE_WARN + 3:
             flags.append(f"총점 모델-시장 {total - ou:+.1f} (모델 의심)")
+        if line is not None and abs(line) >= BIG_DOG:
+            dog = h["abbr"] if line > 0 else a["abbr"]
+            flags.append(f"📌 8점+ 언더독 {dog} (시즌 8점+ 언더독 커버 63%)")
         g["model"] = {
             "adjustments": {k: round(v, 2) for k, v in adj.items()},
             "raw_margin_home": round(margin, 1), "raw_total": round(total, 1),
