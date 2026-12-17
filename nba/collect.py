@@ -276,6 +276,8 @@ def summarize_odds(books):
 
 def status_ko(status):
     """여러 소스 상태 중 가장 최신(Rotowire) 우선으로 한국어 상태"""
+    if status.startswith("이적 합류"):
+        return status
     s = status.lower()
     rw = s.split("rw:")[-1] if "rw:" in s else s
     for k, v in (("out", "결장"), ("doubtful", "결장 유력"), ("questionable", "미정"),
@@ -467,6 +469,11 @@ def main():
                 elif recent.get(tm["id"]) and w >= 0.75 and key not in recent[tm["id"]]:
                     baked = True
                 val = st.get("eff", 3.0) * 0.2  # 대체선수 대비 점수 영향 (휴리스틱)
+                # 트레이드로 막 합류한 선수: 이 팀에서 뛴 적이 없으므로 '결장 손실'이 아님
+                acquired = bool(st.get("team")) and st["team"] != tm["abbreviation"]
+                if acquired:
+                    w, baked = 0.0, True
+                    status = f"이적 합류 대기 (전 소속 {st['team']})"
                 imp = round(val * w, 2)
                 if baked:
                     impact_baked += imp

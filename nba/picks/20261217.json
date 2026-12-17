@@ -1,0 +1,10 @@
+{
+ "date_us": "20261217",
+ "made_kst": "2026-12-18 01:20",
+ "note": "모델 v3(시장 80% 블렌드, 선수 폼, 이적 선수 처리). 확률 모두 52% 미만 → 약한 날",
+ "picks": [
+  {"game": "DAL@PHI", "type": "spread", "side": "DAL", "line": 8, "odds": 1.91, "stars": 1, "tier": "top", "p": 0.516},
+  {"game": "ATL@DEN", "type": "spread", "side": "ATL", "line": 4.5, "odds": 1.91, "stars": 1, "tier": "top", "p": 0.507},
+  {"game": "POR@IND", "type": "spread", "side": "IND", "line": 2.5, "odds": 1.91, "stars": 1, "tier": "game", "p": 0.500}
+ ]
+}
