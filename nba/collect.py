@@ -42,8 +42,14 @@ W_SEASON, W_L10 = 0.6, 0.4
 SHRINK = 0.75          # 레이팅 차이를 평균 쪽으로 수축 (득실차 과대평가 보정)
 MARGIN_SD = 12.0        # 점수차 표준편차
 TOTAL_SD = 18.0         # 총점 표준편차
-STATUS_W = {"out": 1.0, "doubtful": 0.75, "questionable": 0.4,
-            "game time decision": 0.5, "day-to-day": 0.25, "probable": 0.1}
+# 복기(12/16): 미정 스타 6명 전원 출전 → 미정 가중치 하향
+STATUS_W = {"out": 1.0, "doubtful": 0.7, "questionable": 0.2,
+            "game time decision": 0.25, "day-to-day": 0.15, "probable": 0.05}
+MKT_W_MARGIN = 0.5      # 최종 점수차 = 시장 50% + 모델 50%
+MKT_W_TOTAL = 0.6       # 최종 총점 = 시장 60% + 모델 40% (모델 총점 저평가 경향)
+EDGE_WARN = 5.0         # 모델-시장 차이가 이보다 크면 모델 의심 (★★ 금지)
+MOVE_WARN = 1.5         # 오픈 대비 라인 이동 경고 기준
+MULTI_STAR = 1.25       # 비중 4점 이상 신규 결장 2명+ → 영향 가중
 
 
 def get(url, as_json=True):
@@ -467,6 +473,9 @@ def main():
                                  "impact": imp, "stats": st,
                                  "espn": m.get("espn"), "cbs": m.get("cbs"), "rotowire": m.get("rotowire")})
             inj_list.sort(key=lambda x: -x["impact"])
+            stars_out = [i for i in inj_list if not i["baked_in"] and i["value"] >= 4 and i["weight"] >= 0.7]
+            if len(stars_out) >= 2:
+                impact_now *= MULTI_STAR
             rating = W_SEASON * season.get("diff", 0) + W_L10 * l10.get("diff", 0)
             g["teams"][side] = {
                 "abbr": tm["abbreviation"], "name": tm["displayName"], "nick": tm["name"],
@@ -496,23 +505,39 @@ def main():
         total = pts(h, a) + pts(a, h) - 0.5 * (h["inj_impact_new"] + a["inj_impact_new"])
         if h["b2b"] or a["b2b"]:
             total -= 1.0
-        hp = phi(margin / MARGIN_SD)
+        books = summarize_odds(an.get((a["nick"], h["nick"]), {}))
+        g["books"] = books
+        spm = (books or {}).get("spread_main")
+        tmm = (books or {}).get("total_main")
+        line = spm[0] if spm else g["odds"]["spread_home"]      # 홈 핸디캡 기준점
+        ou = tmm[0] if tmm else g["odds"]["total"]              # 언더오버 기준점
+        op = (books or {}).get("open") or {}
+        move_sp = round(line - op["sp_home"][0], 1) if line is not None and op.get("sp_home") else None
+        move_tot = round(ou - op["tot_over"][0], 1) if ou is not None and op.get("tot_over") else None
+        mkt_margin = -line if line is not None else None
+        fin_margin = margin if mkt_margin is None else MKT_W_MARGIN * mkt_margin + (1 - MKT_W_MARGIN) * margin
+        fin_total = total if ou is None else MKT_W_TOTAL * ou + (1 - MKT_W_TOTAL) * total
+        hp = phi(fin_margin / MARGIN_SD)
         mh, ma = american_to_prob(g["odds"]["ml_home"]), american_to_prob(g["odds"]["ml_away"])
         mkt = mh / (mh + ma) if mh and ma else None
-        line = g["odds"]["spread_home"]
-        ou = g["odds"]["total"]
+        flags = []
+        if mkt_margin is not None and abs(margin - mkt_margin) > EDGE_WARN:
+            flags.append(f"점수차 모델-시장 {margin - mkt_margin:+.1f} (모델 의심)")
+        if ou is not None and abs(total - ou) > EDGE_WARN + 3:
+            flags.append(f"총점 모델-시장 {total - ou:+.1f} (모델 의심)")
         g["model"] = {
             "adjustments": {k: round(v, 2) for k, v in adj.items()},
-            "margin_home": round(margin, 1), "total": round(total, 1),
-            "score": {"home": round((total + margin) / 2), "away": round((total - margin) / 2)},
-            "p_home": round(hp, 3), "fair_ml_home": prob_to_american(hp),
-            "fair_ml_away": prob_to_american(1 - hp),
+            "raw_margin_home": round(margin, 1), "raw_total": round(total, 1),
+            "margin_home": round(fin_margin, 1), "total": round(fin_total, 1),
+            "score": {"home": round((fin_total + fin_margin) / 2), "away": round((fin_total - fin_margin) / 2)},
+            "p_home": round(hp, 3),
             "market_p_home_novig": round(mkt, 3) if mkt else None,
             "edge_home": round(hp - mkt, 3) if mkt else None,
-            "p_home_cover": round(phi((margin + line) / MARGIN_SD), 3) if line is not None else None,
-            "p_over": round(1 - phi((ou - total) / TOTAL_SD), 3) if ou else None,
+            "line_home": line, "line_total": ou,
+            "p_home_cover": round(phi((fin_margin + line) / MARGIN_SD), 3) if line is not None else None,
+            "p_over": round(1 - phi((ou - fin_total) / TOTAL_SD), 3) if ou is not None else None,
+            "move_spread_home": move_sp, "move_total": move_tot, "flags": flags,
         }
-        g["books"] = summarize_odds(an.get((a["nick"], h["nick"]), {}))
         games_out.append(g)
 
     OUT.mkdir(exist_ok=True)
@@ -566,10 +591,20 @@ def render(res):
                          f"{st.get('ast',0):.1f}a {st.get('min',0):.0f}분 GP{st.get('gp',0):.0f} | "
                          f"영향 {i['impact']:.1f}{' (기반영)' if i['baked_in'] else ''} | {src} | {note[:160]}")
             L.append(f"  - 결장 영향 합계: 신규 {t['inj_impact_new']:.1f}점 / 기반영 {t['inj_impact_baked']:.1f}점")
-        L.append(f"- **모델**: 조정 {m['adjustments']} → {h['abbr']} 기준 {m['margin_home']:+.1f}, "
-                 f"총점 {m['total']} (예상 {a['abbr']} {m['score']['away']}-{m['score']['home']} {h['abbr']}) | "
-                 f"홈승률 {m['p_home']:.1%} (시장 {m['market_p_home_novig']}) 엣지 {m['edge_home']} | "
-                 f"홈 커버 {m['p_home_cover']} | 오버 {m['p_over']}")
+        L.append(f"- **모델(원본)**: 조정 {m['adjustments']} → {h['abbr']} 기준 {m['raw_margin_home']:+.1f}, 총점 {m['raw_total']}")
+        L.append(f"- **최종(시장 블렌드)**: {h['abbr']} 기준 {m['margin_home']:+.1f}, 총점 {m['total']} "
+                 f"(예상 {a['abbr']} {m['score']['away']}-{m['score']['home']} {h['abbr']}) | 홈승률 {m['p_home']:.1%} "
+                 f"(시장 {m['market_p_home_novig']}) | {h['abbr']} {m['line_home']:+g} 커버 {m['p_home_cover']} | "
+                 f"{m['line_total']} 오버 {m['p_over']}")
+        mv = []
+        if m["move_spread_home"]:
+            mv.append(f"핸디캡 {h['abbr']} {m['move_spread_home']:+g} ({h['abbr'] if m['move_spread_home'] < 0 else a['abbr']} 쪽으로)")
+        if m["move_total"]:
+            mv.append(f"총점 {m['move_total']:+g}")
+        L.append(f"- 라인 이동(오픈 대비): {', '.join(mv) or '없음'}"
+                 + (" ⚠️ 1.5 이상 이동" if any(abs(x or 0) >= MOVE_WARN for x in (m['move_spread_home'], m['move_total'])) else ""))
+        if m["flags"]:
+            L.append(f"- ⚠️ {' / '.join(m['flags'])}")
         L.append("")
     return "\n".join(L)
 

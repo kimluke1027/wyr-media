@@ -1,0 +1,117 @@
+{
+ "date_us": "20261216",
+ "made_kst": "2026-12-17 08:35",
+ "note": "보정 전 모델(v1) 기준 픽. 08:35 KST 업데이트 버전.",
+ "picks": [
+  {
+   "game": "LAC@CHA",
+   "type": "total",
+   "side": "over",
+   "line": 211,
+   "odds": 1.91,
+   "stars": 1,
+   "result": "L",
+   "profit": -1,
+   "score": "LAC 86 - 109 CHA"
+  },
+  {
+   "game": "GS@IND",
+   "type": "total",
+   "side": "under",
+   "line": 226.5,
+   "odds": 1.91,
+   "stars": 1,
+   "result": "L",
+   "profit": -1,
+   "score": "GS 106 - 129 IND"
+  },
+  {
+   "game": "CLE@ORL",
+   "type": "spread",
+   "side": "ORL",
+   "line": -2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "result": "L",
+   "profit": -1,
+   "score": "CLE 130 - 112 ORL"
+  },
+  {
+   "game": "DAL@BKN",
+   "type": "spread",
+   "side": "BKN",
+   "line": 4.5,
+   "odds": 1.89,
+   "stars": 1,
+   "result": "L",
+   "profit": -1,
+   "score": "DAL 124 - 118 BKN"
+  },
+  {
+   "game": "SA@TOR",
+   "type": "spread",
+   "side": "TOR",
+   "line": 1.5,
+   "odds": 1.93,
+   "stars": 2,
+   "result": "L",
+   "profit": -2,
+   "score": "SA 106 - 93 TOR"
+  },
+  {
+   "game": "UTAH@CHI",
+   "type": "spread",
+   "side": "CHI",
+   "line": 0.5,
+   "odds": 1.93,
+   "stars": 2,
+   "result": "W",
+   "profit": 1.86,
+   "score": "UTAH 96 - 131 CHI"
+  },
+  {
+   "game": "MIA@MEM",
+   "type": "spread",
+   "side": "MEM",
+   "line": 1.5,
+   "odds": 1.92,
+   "stars": 1,
+   "result": "W",
+   "profit": 0.92,
+   "score": "MIA 106 - 113 MEM"
+  },
+  {
+   "game": "NY@NO",
+   "type": "spread",
+   "side": "NO",
+   "line": 6.5,
+   "odds": 1.91,
+   "stars": 2,
+   "result": "W",
+   "profit": 1.82,
+   "score": "NY 114 - 113 NO"
+  },
+  {
+   "game": "SAC@OKC",
+   "type": "spread",
+   "side": "SAC",
+   "line": 14.5,
+   "odds": 1.91,
+   "stars": 1,
+   "result": "W",
+   "profit": 0.91,
+   "score": "SAC 102 - 113 OKC"
+  },
+  {
+   "game": "MIL@HOU",
+   "type": "total",
+   "side": "under",
+   "line": 231.5,
+   "odds": 1.89,
+   "stars": 1,
+   "result": "L",
+   "profit": -1,
+   "score": "MIL 111 - 122 HOU"
+  }
+ ]
+}
