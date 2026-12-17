@@ -543,6 +543,7 @@ def main():
             "p_over": round(1 - phi((ou - fin_total) / TOTAL_SD), 3) if ou is not None else None,
             "move_spread_home": move_sp, "move_total": move_tot, "flags": flags,
         }
+        g["pick"] = best_pick(g, h, a, books, line, ou, fin_margin, fin_total)
         games_out.append(g)
 
     OUT.mkdir(exist_ok=True)
@@ -553,10 +554,41 @@ def main():
     print(OUT / f"{date}.md")
 
 
+def best_pick(g, h, a, books, line, ou, fin_margin, fin_total):
+    """경기당 가장 가능성 높은 픽: 기준점 핸디캡(양쪽)과 언더오버(양쪽) 중 최종 확률 최대"""
+    opts = []
+    sp = (books or {}).get("spread_main")
+    tm = (books or {}).get("total_main")
+    if line is not None:
+        p_home = phi((fin_margin + line) / MARGIN_SD)
+        oh, oa = (sp[1], sp[2]) if sp else (1.91, 1.91)
+        opts.append({"type": "spread", "side": h["abbr"], "line": line, "odds": oh, "p": p_home})
+        opts.append({"type": "spread", "side": a["abbr"], "line": -line, "odds": oa, "p": 1 - p_home})
+    if ou is not None:
+        p_over = 1 - phi((ou - fin_total) / TOTAL_SD)
+        oo, ou_ = (tm[1], tm[2]) if tm else (1.91, 1.91)
+        opts.append({"type": "total", "side": "over", "line": ou, "odds": oo, "p": p_over})
+        opts.append({"type": "total", "side": "under", "line": ou, "odds": ou_, "p": 1 - p_over})
+    if not opts:
+        return None
+    b = max(opts, key=lambda o: (o["p"], o["type"] == "spread"))
+    b["p"] = round(b["p"], 3)
+    b["ev"] = round(b["p"] * b["odds"] - 1, 3)
+    b["game"] = f"{a['abbr']}@{h['abbr']}"
+    b["label"] = (f"{b['side']} {b['line']:+g}" if b["type"] == "spread"
+                  else f"{'오버' if b['side'] == 'over' else '언더'} {b['line']}")
+    return b
+
+
 def render(res):
     L = [f"# NBA 데이터 시트 — 미국 {res['date_us']} (생성 {res['generated_kst']} KST)", ""]
     if res["source_errors"]:
         L.append(f"⚠️ 소스 오류: {res['source_errors']}\n")
+    picks = sorted([g["pick"] for g in res["games"] if g.get("pick")], key=lambda x: -x["p"])
+    L.append("## 🎯 모델 픽 (확률순, 위에서 1~2개가 오늘의 픽)")
+    for i, pk in enumerate(picks, 1):
+        L.append(f"{i}. {pk['game']} **{pk['label']}** ({pk['odds']}) — 확률 {pk['p']:.1%}, 기대값 {pk['ev']:+.1%}")
+    L.append("")
     for g in res["games"]:
         h, a, o, m = g["teams"]["home"], g["teams"]["away"], g["odds"], g["model"]
         L.append(f"## {a['abbr']} @ {h['abbr']} — {g['tip_kst']} KST ({g['status']})")
@@ -610,6 +642,9 @@ def render(res):
                  + (" ⚠️ 1.5 이상 이동" if any(abs(x or 0) >= MOVE_WARN for x in (m['move_spread_home'], m['move_total'])) else ""))
         if m["flags"]:
             L.append(f"- ⚠️ {' / '.join(m['flags'])}")
+        if g.get("pick"):
+            pk = g["pick"]
+            L.append(f"- 🎯 모델 픽: **{pk['label']}** ({pk['odds']}) 확률 {pk['p']:.1%}")
         L.append("")
     return "\n".join(L)
 

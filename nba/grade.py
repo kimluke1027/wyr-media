@@ -14,7 +14,8 @@
 }
 - game: ESPN 약어 "원정@홈"  - type: spread | total | ml
 - spread의 line은 side 팀 기준 (CHI +0.5 → 0.5, BOS -11.5 → -11.5)
-- 스테이크 = stars (★=1u, ★★=2u). 관망은 기록하지 않는다.
+- tier: "top" (오늘의 픽 1~2개) | "game" (나머지 경기당 픽). 없으면 top으로 본다
+- 스테이크 = stars (★=1u, ★★=2u). 확률 53% 미만 픽은 stars 1로 기록한다.
 """
 import json
 import sys
@@ -105,7 +106,7 @@ def main():
             if "result" not in p:
                 lines.append(f"   ⏳ {pick_str(p)}")
                 continue
-            for k in ("all", f"★{p.get('stars', 1)}", p["type"]):
+            for k in ("all", "tier:" + p.get("tier", "top"), f"★{p.get('stars', 1)}", p["type"]):
                 t = tot[k]
                 t[{"W": 0, "L": 1, "P": 2}[p["result"]]] += 1
                 t[3] += p["profit"]
@@ -123,7 +124,7 @@ def main():
     print("\n누적")
     if clvs:
         print(f"  CLV 평균 {sum(clvs) / len(clvs):+.2f}점 (마감보다 유리 {sum(c > 0 for c in clvs)}/{len(clvs)})")
-    for k in ["all", "★2", "★1", "spread", "total", "ml"]:
+    for k in ["all", "tier:top", "tier:game", "★2", "★1", "spread", "total", "ml"]:
         if k in tot:
             w, l, p, pr, st = tot[k]
             n = w + l
@@ -137,7 +138,8 @@ def pick_str(p):
         s = f"{p['game']} {p['side']} {p['line']:+g}"
     else:
         s = f"{p['game']} {p['side']} 승"
-    return f"{s} ({p['odds']}) {'★' * p.get('stars', 1)}"
+    tag = "TOP " if p.get("tier", "top") == "top" else ""
+    return f"{tag}{s} ({p['odds']}) {'★' * p.get('stars', 1)}"
 
 
 if __name__ == "__main__":
