@@ -1,0 +1,127 @@
+{
+ "date_us": "20261218",
+ "made_kst": "2026-12-19 01:05",
+ "note": "모델 v3. DET/BKN 55%대지만 모델 의심(+8) + 라인 역행 2점으로 ★ 강등 → 전부 무★(1u 기록). 토털 패스.",
+ "picks": [
+  {
+   "game": "CLE@DET",
+   "type": "spread",
+   "side": "DET",
+   "line": 0.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.555
+  },
+  {
+   "game": "HOU@MEM",
+   "type": "spread",
+   "side": "MEM",
+   "line": 4.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.528
+  },
+  {
+   "game": "ORL@BKN",
+   "type": "spread",
+   "side": "BKN",
+   "line": 4.5,
+   "odds": 1.9,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.553
+  },
+  {
+   "game": "UTAH@BOS",
+   "type": "spread",
+   "side": "BOS",
+   "line": -12.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.527
+  },
+  {
+   "game": "NY@WSH",
+   "type": "spread",
+   "side": "WSH",
+   "line": 6.5,
+   "odds": 1.93,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.521
+  },
+  {
+   "game": "CHI@SA",
+   "type": "spread",
+   "side": "CHI",
+   "line": 12.5,
+   "odds": 1.95,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.521
+  },
+  {
+   "game": "GS@TOR",
+   "type": "spread",
+   "side": "GS",
+   "line": 0.5,
+   "odds": 1.92,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.519
+  },
+  {
+   "game": "LAC@MIA",
+   "type": "spread",
+   "side": "LAC",
+   "line": 11.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.516
+  },
+  {
+   "game": "OKC@CHA",
+   "type": "spread",
+   "side": "CHA",
+   "line": 4,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.511
+  },
+  {
+   "game": "SAC@NO",
+   "type": "spread",
+   "side": "NO",
+   "line": -8.5,
+   "odds": 1.87,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.511
+  },
+  {
+   "game": "PHX@MIL",
+   "type": "spread",
+   "side": "MIL",
+   "line": 6.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.505
+  },
+  {
+   "game": "LAL@MIN",
+   "type": "spread",
+   "side": "LAL",
+   "line": 2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.505
+  }
+ ]
+}
