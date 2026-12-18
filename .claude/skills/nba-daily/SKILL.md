@@ -106,9 +106,21 @@ python3 nba/collect.py            # 또는 python3 nba/collect.py YYYYMMDD (미�
 
 한 줄 주의: 예측은 통계 기반 참고용이며 결과를 보장하지 않는다.
 
+## 4-1. PDF 리포트 (매번 필수, 사용자 요청: "항상 PDF로, 팀 로고 넣어서")
+
+1. 분석 내용을 `nba/briefs/YYYYMMDD.json`(미국 날짜)에 쓴다. 형식은 `nba/briefs/20261218.json`을 따른다:
+   - `headline`: 오늘 한 줄 요약 (HTML `<b>` 가능)
+   - `top`: 🔥 픽 경기 키 목록 (예: `["CLE@DET","HOU@MEM"]`)
+   - `watch`: 팁오프 전 체크 항목
+   - `inj_override`: 웹 검색으로 확인한 결장 상태 보정 `{"선수명": "결장"}`
+   - `games`: 경기 키 → `stars`, `verdict`(확신도 문구), `reasons`(근거 불렛 3~5개, 숫자 인용), `risk`, 선택 `note`
+2. `python3 nba/report.py YYYYMMDD` 실행 → `nba/reports/YYYYMMDD.pdf` 생성 (팀 로고 `nba/assets/logos`, 폰트 Pretendard `nba/assets/fonts`).
+3. 렌더링을 `pdftoppm -r 70`으로 한 번 확인한 뒤 SendUserFile로 PDF를 보낸다(display: render).
+4. 채팅에는 🔥 픽과 핵심 체크만 짧게 쓰고 상세는 PDF로 대신한다.
+
 ## 5. 픽 기록 (매번 필수)
 
-모든 경기의 🎯 모델 픽을 `nba/picks/YYYYMMDD.json`(미국 날짜)에 저장한다. 오늘의 픽은 `"tier": "top"`, 나머지는 `"tier": "game"`. 형식은 `nba/grade.py` 맨 위 설명을 따른다. 경기 직전 업데이트로 픽이 바뀌면 같은 파일을 덮어쓰고 `made_kst`를 갱신한다. 조건부 픽은 조건이 확정된 뒤의 픽으로 저장한다. 저장 후 커밋하고 현재 브랜치에 푸시한다(`nba/data/`는 커밋하지 않는다).
+모든 경기의 🎯 모델 픽을 `nba/picks/YYYYMMDD.json`(미국 날짜)에 저장한다. 오늘의 픽은 `"tier": "top"`, 나머지는 `"tier": "game"`. 형식은 `nba/grade.py` 맨 위 설명을 따른다. 경기 직전 업데이트로 픽이 바뀌면 같은 파일을 덮어쓰고 `made_kst`를 갱신한다. 조건부 픽은 조건이 확정된 뒤의 픽으로 저장한다. 저장 후 `nba/briefs/`, `nba/reports/*.pdf`와 함께 커밋하고 현재 브랜치에 푸시한다(`nba/data/`, `nba/reports/*.html`은 커밋하지 않는다).
 
 ## 6. 상세 복기 (요청 시)
 
