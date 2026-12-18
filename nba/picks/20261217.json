@@ -3,8 +3,50 @@
  "made_kst": "2026-12-18 01:20",
  "note": "모델 v3(시장 80% 블렌드, 선수 폼, 이적 선수 처리). 확률 모두 52% 미만 → 약한 날",
  "picks": [
-  {"game": "DAL@PHI", "type": "spread", "side": "DAL", "line": 8, "odds": 1.91, "stars": 1, "tier": "top", "p": 0.516},
-  {"game": "ATL@DEN", "type": "spread", "side": "ATL", "line": 4.5, "odds": 1.91, "stars": 1, "tier": "top", "p": 0.507},
-  {"game": "POR@IND", "type": "spread", "side": "IND", "line": 2.5, "odds": 1.91, "stars": 1, "tier": "game", "p": 0.500}
+  {
+   "game": "DAL@PHI",
+   "type": "spread",
+   "side": "DAL",
+   "line": 8,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.516,
+   "result": "W",
+   "profit": 0.91,
+   "score": "DAL 108 - 111 PHI",
+   "close_line": 7.5,
+   "clv": 0.5
+  },
+  {
+   "game": "ATL@DEN",
+   "type": "spread",
+   "side": "ATL",
+   "line": 4.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.507,
+   "result": "W",
+   "profit": 0.91,
+   "score": "ATL 122 - 115 DEN",
+   "close_line": 3.5,
+   "clv": 1.0
+  },
+  {
+   "game": "POR@IND",
+   "type": "spread",
+   "side": "IND",
+   "line": 2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.5,
+   "result": "L",
+   "profit": -1,
+   "score": "POR 108 - 100 IND",
+   "close_line": 1.5,
+   "clv": 1.0
+  }
  ]
 }
