@@ -11,7 +11,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "top",
-   "p": 0.555
+   "p": 0.555,
+   "result": "W",
+   "profit": 0.89,
+   "score": "CLE 109 - 118 DET",
+   "close_line": 1.5,
+   "clv": -1.0
   },
   {
    "game": "HOU@MEM",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.528
+   "p": 0.528,
+   "result": "L",
+   "profit": -1,
+   "score": "HOU 131 - 104 MEM",
+   "close_line": 5.5,
+   "clv": -1.0
   },
   {
    "game": "ORL@BKN",
@@ -31,7 +41,12 @@
    "odds": 1.9,
    "stars": 1,
    "tier": "game",
-   "p": 0.553
+   "p": 0.553,
+   "result": "W",
+   "profit": 0.9,
+   "score": "ORL 101 - 97 BKN",
+   "close_line": 2.5,
+   "clv": 2.0
   },
   {
    "game": "UTAH@BOS",
@@ -41,7 +56,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.527
+   "p": 0.527,
+   "result": "W",
+   "profit": 0.91,
+   "score": "UTAH 129 - 144 BOS",
+   "close_line": -12.5,
+   "clv": 0.0
   },
   {
    "game": "NY@WSH",
@@ -51,7 +71,12 @@
    "odds": 1.93,
    "stars": 1,
    "tier": "game",
-   "p": 0.521
+   "p": 0.521,
+   "result": "W",
+   "profit": 0.93,
+   "score": "NY 105 - 108 WSH",
+   "close_line": 9.5,
+   "clv": -3.0
   },
   {
    "game": "CHI@SA",
@@ -61,7 +86,12 @@
    "odds": 1.95,
    "stars": 1,
    "tier": "game",
-   "p": 0.521
+   "p": 0.521,
+   "result": "W",
+   "profit": 0.95,
+   "score": "CHI 111 - 107 SA",
+   "close_line": 12.5,
+   "clv": 0.0
   },
   {
    "game": "GS@TOR",
@@ -71,7 +101,12 @@
    "odds": 1.92,
    "stars": 1,
    "tier": "game",
-   "p": 0.519
+   "p": 0.519,
+   "result": "L",
+   "profit": -1,
+   "score": "GS 112 - 115 TOR",
+   "close_line": -2.5,
+   "clv": 3.0
   },
   {
    "game": "LAC@MIA",
@@ -81,7 +116,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.516
+   "p": 0.516,
+   "result": "W",
+   "profit": 0.91,
+   "score": "LAC 106 - 117 MIA",
+   "close_line": 9.5,
+   "clv": 2.0
   },
   {
    "game": "OKC@CHA",
@@ -91,7 +131,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.511
+   "p": 0.511,
+   "result": "W",
+   "profit": 0.91,
+   "score": "OKC 109 - 121 CHA",
+   "close_line": 3.5,
+   "clv": 0.5
   },
   {
    "game": "SAC@NO",
@@ -101,7 +146,12 @@
    "odds": 1.87,
    "stars": 1,
    "tier": "game",
-   "p": 0.511
+   "p": 0.511,
+   "result": "L",
+   "profit": -1,
+   "score": "SAC 123 - 112 NO",
+   "close_line": -8.5,
+   "clv": 0.0
   },
   {
    "game": "PHX@MIL",
@@ -111,7 +161,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "game",
-   "p": 0.505
+   "p": 0.505,
+   "result": "W",
+   "profit": 0.89,
+   "score": "PHX 119 - 113 MIL",
+   "close_line": 7.5,
+   "clv": -1.0
   },
   {
    "game": "LAL@MIN",
@@ -121,7 +176,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.505
+   "p": 0.505,
+   "result": "W",
+   "profit": 0.91,
+   "score": "LAL 131 - 116 MIN",
+   "close_line": 1.5,
+   "clv": 1.0
   }
  ]
 }

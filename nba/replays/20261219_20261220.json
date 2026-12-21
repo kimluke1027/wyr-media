@@ -1,0 +1,632 @@
+[
+ {
+  "date": "20261219",
+  "game": "POR@CHA",
+  "home": "CHA",
+  "away": "POR",
+  "line_home": 3.5,
+  "total_line": 213.5,
+  "raw_margin_home": -0.0,
+  "raw_total": 214.5,
+  "pred_margin_home": -2.8,
+  "pred_total": 213.5,
+  "pred_score": {
+   "home": 105,
+   "away": 108
+  },
+  "pick": {
+   "side": "CHA",
+   "line": 3.5,
+   "p": 0.523,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 1.3,
+   "away": 2.4
+  },
+  "b2b": {
+   "home": true,
+   "away": false
+  },
+  "actual": {
+   "home": 108,
+   "away": 119,
+   "margin_home": -11,
+   "total": 227
+  },
+  "err": {
+   "margin_model": 8.2,
+   "margin_market": 7.5,
+   "margin_raw": 11.0,
+   "total_market": -13.5,
+   "total_raw": -8.1
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261219",
+  "game": "ORL@ATL",
+  "home": "ATL",
+  "away": "ORL",
+  "line_home": -3.5,
+  "total_line": 218.5,
+  "raw_margin_home": -0.4,
+  "raw_total": 212.8,
+  "pred_margin_home": 2.7,
+  "pred_total": 218.5,
+  "pred_score": {
+   "home": 111,
+   "away": 108
+  },
+  "pick": {
+   "side": "ORL",
+   "line": 3.5,
+   "p": 0.526,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 7.8,
+   "away": 4.0
+  },
+  "b2b": {
+   "home": false,
+   "away": true
+  },
+  "actual": {
+   "home": 99,
+   "away": 91,
+   "margin_home": 8,
+   "total": 190
+  },
+  "err": {
+   "margin_model": -5.3,
+   "margin_market": -4.5,
+   "margin_raw": -8.4,
+   "total_market": 28.5,
+   "total_raw": 27.2
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261219",
+  "game": "CHI@DAL",
+  "home": "DAL",
+  "away": "CHI",
+  "line_home": -5.5,
+  "total_line": 227.5,
+  "raw_margin_home": 4.6,
+  "raw_total": 220.0,
+  "pred_margin_home": 5.3,
+  "pred_total": 227.5,
+  "pred_score": {
+   "home": 116,
+   "away": 111
+  },
+  "pick": {
+   "side": "CHI",
+   "line": 5.5,
+   "p": 0.506,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 7.4,
+   "away": 4.6
+  },
+  "b2b": {
+   "home": false,
+   "away": true
+  },
+  "actual": {
+   "home": 128,
+   "away": 107,
+   "margin_home": 21,
+   "total": 235
+  },
+  "err": {
+   "margin_model": -15.7,
+   "margin_market": -15.5,
+   "margin_raw": -16.4,
+   "total_market": -7.5,
+   "total_raw": -10.6
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261219",
+  "game": "LAL@DEN",
+  "home": "DEN",
+  "away": "LAL",
+  "line_home": -6.5,
+  "total_line": 233.5,
+  "raw_margin_home": 2.4,
+  "raw_total": 219.7,
+  "pred_margin_home": 5.7,
+  "pred_total": 233.5,
+  "pred_score": {
+   "home": 120,
+   "away": 114
+  },
+  "pick": {
+   "side": "LAL",
+   "line": 6.5,
+   "p": 0.527,
+   "odds": 1.91,
+   "result": "W"
+  },
+  "inj": {
+   "home": 6.8,
+   "away": 10.3
+  },
+  "b2b": {
+   "home": false,
+   "away": true
+  },
+  "actual": {
+   "home": 106,
+   "away": 114,
+   "margin_home": -8,
+   "total": 220
+  },
+  "err": {
+   "margin_model": 13.7,
+   "margin_market": 14.5,
+   "margin_raw": 10.4,
+   "total_market": 13.5,
+   "total_raw": 4.1
+  },
+  "winner_ok": false
+ },
+ {
+  "date": "20261220",
+  "game": "WSH@BKN",
+  "home": "BKN",
+  "away": "WSH",
+  "line_home": -1.5,
+  "total_line": 223.5,
+  "raw_margin_home": 7.0,
+  "raw_total": 222.3,
+  "pred_margin_home": 2.6,
+  "pred_total": 223.5,
+  "pred_score": {
+   "home": 113,
+   "away": 110
+  },
+  "pick": {
+   "side": "BKN",
+   "line": -1.5,
+   "p": 0.537,
+   "odds": 1.91,
+   "result": "W"
+  },
+  "inj": {
+   "home": 0.9,
+   "away": 3.0
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 105,
+   "away": 102,
+   "margin_home": 3,
+   "total": 207
+  },
+  "err": {
+   "margin_model": -0.4,
+   "margin_market": -1.5,
+   "margin_raw": 4.0,
+   "total_market": 16.5,
+   "total_raw": 19.7
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261220",
+  "game": "HOU@TOR",
+  "home": "TOR",
+  "away": "HOU",
+  "line_home": 8.5,
+  "total_line": 223.5,
+  "raw_margin_home": -12.8,
+  "raw_total": 219.6,
+  "pred_margin_home": -9.4,
+  "pred_total": 223.5,
+  "pred_score": {
+   "home": 107,
+   "away": 116
+  },
+  "pick": {
+   "side": "HOU",
+   "line": -8.5,
+   "p": 0.529,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 10.3,
+   "away": 2.3
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 108,
+   "away": 106,
+   "margin_home": 2,
+   "total": 214
+  },
+  "err": {
+   "margin_model": -11.4,
+   "margin_market": -10.5,
+   "margin_raw": -14.8,
+   "total_market": 9.5,
+   "total_raw": 10.0
+  },
+  "winner_ok": false
+ },
+ {
+  "date": "20261220",
+  "game": "PHX@MEM",
+  "home": "MEM",
+  "away": "PHX",
+  "line_home": -5.5,
+  "total_line": 220.5,
+  "raw_margin_home": 11.3,
+  "raw_total": 220.1,
+  "pred_margin_home": 6.7,
+  "pred_total": 220.5,
+  "pred_score": {
+   "home": 114,
+   "away": 107
+  },
+  "pick": {
+   "side": "MEM",
+   "line": -5.5,
+   "p": 0.538,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 1.1,
+   "away": 6.8
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 96,
+   "away": 105,
+   "margin_home": -9,
+   "total": 201
+  },
+  "err": {
+   "margin_model": 15.7,
+   "margin_market": 14.5,
+   "margin_raw": 20.3,
+   "total_market": 19.5,
+   "total_raw": 23.5
+  },
+  "winner_ok": false
+ },
+ {
+  "date": "20261220",
+  "game": "UTAH@CLE",
+  "home": "CLE",
+  "away": "UTAH",
+  "line_home": -8.5,
+  "total_line": 236.5,
+  "raw_margin_home": 4.9,
+  "raw_total": 224.0,
+  "pred_margin_home": 7.8,
+  "pred_total": 236.5,
+  "pred_score": {
+   "home": 122,
+   "away": 114
+  },
+  "pick": {
+   "side": "UTAH",
+   "line": 8.5,
+   "p": 0.524,
+   "odds": 1.91,
+   "result": "W"
+  },
+  "inj": {
+   "home": 6.3,
+   "away": 8.7
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 119,
+   "away": 115,
+   "margin_home": 4,
+   "total": 234
+  },
+  "err": {
+   "margin_model": 3.8,
+   "margin_market": 4.5,
+   "margin_raw": 0.9,
+   "total_market": 2.5,
+   "total_raw": -5.6
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261220",
+  "game": "SAC@MIA",
+  "home": "MIA",
+  "away": "SAC",
+  "line_home": -14.5,
+  "total_line": 233.5,
+  "raw_margin_home": 10.5,
+  "raw_total": 224.2,
+  "pred_margin_home": 13.7,
+  "pred_total": 233.5,
+  "pred_score": {
+   "home": 124,
+   "away": 110
+  },
+  "pick": {
+   "side": "SAC",
+   "line": 14.5,
+   "p": 0.527,
+   "odds": 1.91,
+   "result": "W"
+  },
+  "inj": {
+   "home": 4.8,
+   "away": 2.5
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 119,
+   "away": 107,
+   "margin_home": 12,
+   "total": 226
+  },
+  "err": {
+   "margin_model": 1.7,
+   "margin_market": 2.5,
+   "margin_raw": -1.5,
+   "total_market": 7.5,
+   "total_raw": 2.6
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261220",
+  "game": "OKC@ATL",
+  "home": "ATL",
+  "away": "OKC",
+  "line_home": -1.5,
+  "total_line": 228.5,
+  "raw_margin_home": 4.7,
+  "raw_total": 217.4,
+  "pred_margin_home": 2.1,
+  "pred_total": 228.5,
+  "pred_score": {
+   "home": 115,
+   "away": 113
+  },
+  "pick": {
+   "side": "ATL",
+   "line": -1.5,
+   "p": 0.522,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 2.8,
+   "away": 7.1
+  },
+  "b2b": {
+   "home": true,
+   "away": false
+  },
+  "actual": {
+   "home": 110,
+   "away": 120,
+   "margin_home": -10,
+   "total": 230
+  },
+  "err": {
+   "margin_model": 12.1,
+   "margin_market": 11.5,
+   "margin_raw": 14.7,
+   "total_market": -1.5,
+   "total_raw": -8.2
+  },
+  "winner_ok": false
+ },
+ {
+  "date": "20261220",
+  "game": "SA@NO",
+  "home": "NO",
+  "away": "SA",
+  "line_home": 10.5,
+  "total_line": 225.5,
+  "raw_margin_home": -7.6,
+  "raw_total": 223.7,
+  "pred_margin_home": -9.9,
+  "pred_total": 225.5,
+  "pred_score": {
+   "home": 108,
+   "away": 118
+  },
+  "pick": {
+   "side": "NO",
+   "line": 10.5,
+   "p": 0.519,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 3.2,
+   "away": 2.5
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 96,
+   "away": 109,
+   "margin_home": -13,
+   "total": 205
+  },
+  "err": {
+   "margin_model": 3.1,
+   "margin_market": 2.5,
+   "margin_raw": 5.4,
+   "total_market": 20.5,
+   "total_raw": 23.1
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261220",
+  "game": "DET@BOS",
+  "home": "BOS",
+  "away": "DET",
+  "line_home": -8.5,
+  "total_line": 213.5,
+  "raw_margin_home": 8.5,
+  "raw_total": 211.6,
+  "pred_margin_home": 8.5,
+  "pred_total": 213.5,
+  "pred_score": {
+   "home": 111,
+   "away": 103
+  },
+  "pick": {
+   "side": "DET",
+   "line": 8.5,
+   "p": 0.5,
+   "odds": 1.91,
+   "result": "W"
+  },
+  "inj": {
+   "home": 5.5,
+   "away": 6.6
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 118,
+   "away": 115,
+   "margin_home": 3,
+   "total": 233
+  },
+  "err": {
+   "margin_model": 5.5,
+   "margin_market": 5.5,
+   "margin_raw": 5.5,
+   "total_market": -19.5,
+   "total_raw": -17.0
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261220",
+  "game": "GS@MIL",
+  "home": "MIL",
+  "away": "GS",
+  "line_home": 8.5,
+  "total_line": 234.5,
+  "raw_margin_home": -4.8,
+  "raw_total": 223.4,
+  "pred_margin_home": -7.8,
+  "pred_total": 234.5,
+  "pred_score": {
+   "home": 113,
+   "away": 121
+  },
+  "pick": {
+   "side": "MIL",
+   "line": 8.5,
+   "p": 0.525,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 6.9,
+   "away": 7.3
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 101,
+   "away": 116,
+   "margin_home": -15,
+   "total": 217
+  },
+  "err": {
+   "margin_model": 7.2,
+   "margin_market": 6.5,
+   "margin_raw": 10.2,
+   "total_market": 17.5,
+   "total_raw": 10.8
+  },
+  "winner_ok": true
+ },
+ {
+  "date": "20261220",
+  "game": "IND@LAC",
+  "home": "LAC",
+  "away": "IND",
+  "line_home": 5.5,
+  "total_line": 226.5,
+  "raw_margin_home": -5.0,
+  "raw_total": 213.2,
+  "pred_margin_home": -5.4,
+  "pred_total": 226.5,
+  "pred_score": {
+   "home": 111,
+   "away": 116
+  },
+  "pick": {
+   "side": "LAC",
+   "line": 5.5,
+   "p": 0.503,
+   "odds": 1.91,
+   "result": "L"
+  },
+  "inj": {
+   "home": 10.4,
+   "away": 10.2
+  },
+  "b2b": {
+   "home": false,
+   "away": false
+  },
+  "actual": {
+   "home": 124,
+   "away": 132,
+   "margin_home": -8,
+   "total": 256
+  },
+  "err": {
+   "margin_model": 2.6,
+   "margin_market": 2.5,
+   "margin_raw": 3.0,
+   "total_market": -29.5,
+   "total_raw": -38.4
+  },
+  "winner_ok": true
+ }
+]
