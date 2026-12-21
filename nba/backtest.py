@@ -123,6 +123,7 @@ def eff(r):
 def build_features(games):
     hist = defaultdict(list)            # team -> [(ts, pf, pa, players set)]
     pstat = defaultdict(lambda: [0, 0.0])  # player -> [gp, sum eff]
+    last_team = {}                      # player -> 가장 최근 출전 팀 (트레이드 감지)
     feats = []
     for g in games:
         row = {"g": g}
@@ -148,11 +149,15 @@ def build_features(games):
             inj = 0.0
             ret = 0.0
             for pid in recent - playing:
+                if last_team.get((sk, pid)) != tid:   # 다른 팀에서 이미 뛰었으면 트레이드 → 결장 아님
+                    continue
                 gp, se = pstat[(sk, pid)]
                 if gp >= 3:
                     inj += max(0.0, se / gp) * 0.2
             # 장기 결장 후 복귀 (최근 3경기 미출전, 이번 출전, 시즌 5경기 이상)
             for pid in playing - recent:
+                if last_team.get((sk, pid), tid) != tid:   # 이적 후 첫 출전은 복귀가 아님
+                    continue
                 gp, se = pstat[(sk, pid)]
                 if gp >= 5:
                     ret += max(0.0, se / gp) * 0.2
@@ -166,6 +171,7 @@ def build_features(games):
             for pid, r in pl.items():
                 pstat[(sk, pid)][0] += 1
                 pstat[(sk, pid)][1] += eff(r)
+                last_team[(sk, pid)] = tid
     return feats
 
 

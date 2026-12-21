@@ -591,23 +591,23 @@
   "away": "IND",
   "line_home": 5.5,
   "total_line": 226.5,
-  "raw_margin_home": -5.0,
-  "raw_total": 213.2,
-  "pred_margin_home": -5.4,
+  "raw_margin_home": 2.7,
+  "raw_total": 217.1,
+  "pred_margin_home": -3.9,
   "pred_total": 226.5,
   "pred_score": {
    "home": 111,
-   "away": 116
+   "away": 115
   },
   "pick": {
    "side": "LAC",
    "line": 5.5,
-   "p": 0.503,
+   "p": 0.555,
    "odds": 1.91,
    "result": "L"
   },
   "inj": {
-   "home": 10.4,
+   "home": 2.7,
    "away": 10.2
   },
   "b2b": {
@@ -621,11 +621,11 @@
    "total": 256
   },
   "err": {
-   "margin_model": 2.6,
+   "margin_model": 4.1,
    "margin_market": 2.5,
-   "margin_raw": 3.0,
+   "margin_raw": 10.7,
    "total_market": -29.5,
-   "total_raw": -38.4
+   "total_raw": -34.5
   },
   "winner_ok": true
  }
