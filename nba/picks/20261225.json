@@ -1,0 +1,57 @@
+{
+ "date_us": "20261225",
+ "made_kst": "2026-12-25 19:20",
+ "note": "크리스마스. 상위 2개 모델 의심+라인 역행으로 무★(1u 기록). 토털 패스.",
+ "picks": [
+  {
+   "game": "SA@NY",
+   "type": "spread",
+   "side": "NY",
+   "line": 5.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.509
+  },
+  {
+   "game": "MIA@BOS",
+   "type": "spread",
+   "side": "BOS",
+   "line": -6.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.509
+  },
+  {
+   "game": "PHI@LAL",
+   "type": "spread",
+   "side": "LAL",
+   "line": 1,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.556
+  },
+  {
+   "game": "OKC@MIN",
+   "type": "spread",
+   "side": "OKC",
+   "line": 5.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.556
+  },
+  {
+   "game": "DEN@GS",
+   "type": "spread",
+   "side": "GS",
+   "line": 5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.535
+  }
+ ]
+}

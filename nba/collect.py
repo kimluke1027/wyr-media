@@ -233,13 +233,23 @@ def action_network():
         for bk, m in g.get("markets", {}).items():
             ev = m.get("event", {})
             rec = {}
+
+            def dec(o):
+                v = o.get("decimal_odds")
+                if v is None and o.get("odds") not in (None, 0):
+                    a = float(o["odds"])
+                    v = 1 + (a / 100 if a > 0 else 100 / -a)
+                return round(v, 2) if v else None
+
             for o in ev.get("moneyline", []):
-                rec[f"ml_{side_of.get(o.get('team_id'), o['side'])}"] = round(o["decimal_odds"], 2)
+                if dec(o):
+                    rec[f"ml_{side_of.get(o.get('team_id'), o['side'])}"] = dec(o)
             for o in ev.get("spread", []):
-                sd = side_of.get(o.get("team_id"), o["side"])
-                rec[f"sp_{sd}"] = (o["value"], round(o["decimal_odds"], 2))
+                if dec(o) and o.get("value") is not None:
+                    rec[f"sp_{side_of.get(o.get('team_id'), o['side'])}"] = (o["value"], dec(o))
             for o in ev.get("total", []):
-                rec[f"tot_{o['side']}"] = (o["value"], round(o["decimal_odds"], 2))
+                if dec(o) and o.get("value") is not None:
+                    rec[f"tot_{o['side']}"] = (o["value"], dec(o))
             books[names.get(bk, bk)] = rec
         key = (away["full_name"].split()[-1], home["full_name"].split()[-1])
         out[key] = books
