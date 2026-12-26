@@ -151,7 +151,7 @@ def stars_html(n, verdict):
 
 def game_card(g, b, override, is_top):
     h, a = g["teams"]["home"], g["teams"]["away"]
-    bk, m, pk = g["books"], g["model"], g["pick"]
+    bk, m, pk = g.get("books") or {}, g["model"], g["pick"]
     sp = bk.get("spread_main") or []
     tm = bk.get("total_main") or []
     op = bk.get("open") or {}

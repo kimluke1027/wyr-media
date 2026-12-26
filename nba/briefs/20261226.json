@@ -1,0 +1,20 @@
+{
+ "headline": "<b>크리스마스 3승 2패 +0.69u.</b> 5경기 중 4경기에서 마감 라인보다 유리하게 잡았습니다(CLV 평균 +1.6). 오늘은 8경기, 오랜만에 <b>★ 픽 2개</b>(MEM −8.5, ATL −5.5)입니다. 둘 다 53% 넘고 라인이 픽 반대로 움직이지 않았습니다. 모델-시장 차이가 5~6점이라 ★★은 금지. 언더오버는 패스.",
+ "top": ["MEM@LAC", "CHA@ATL"],
+ "watch": ["<b>Anthony Davis · Kyshawn George</b>(WSH, 미정): POR@WSH 라인이 아직 일부 북에만 있음", "<b>Markkanen</b>(UTAH, 종아리 미정) · <b>Grayson Allen</b>(CHA, 미정) · <b>Caleb Wilson</b>(CHI, 미정)", "<b>Garland</b>(LAC) 결장 확정: 12/23 GS전 8분 만에 발목 부상으로 이탈"],
+ "inj_override": {"Darius Garland": "결장 (발목)"},
+ "games": {
+  "MEM@LAC": {"stars": 1, "verdict": "54.0%",
+   "reasons": ["LAC는 L10 <b>2-8</b>, 점수차 −8.7. 최근 5경기 득점 103.6, 실점 <b>118.6</b>", "LAC 주전 PG <b>Garland 결장</b>(발목). 최근 4경기 11.5점 FG 42%로 부진했지만 볼 핸들러 공백", "<b>Coward 🔥</b> 최근 5경기 22.2점 3P 44%, <b>Spencer 🔥</b> 최근 5경기 18.2점 7.8어시", "Boozer가 14경기 결장 후 복귀 2경기째(출전 시간 늘어나는 중)"],
+   "risk": "8.5점은 큰 핸디캡(백도어 위험). MEM 최근 5경기 턴오버 18.8개(시즌 15.2). 모델-시장 차이 −6.1"},
+  "CHA@ATL": {"stars": 1, "verdict": "53.8%",
+   "reasons": ["CHA는 Coby White(18.1점)·Diabate 결장, Grayson Allen(14점) 미정 → 백코트 득점원 2명 이탈 가능", "ATL 결장(Jalen Johnson·McCollum·Wiggins)은 모두 장기라 최근 폼에 반영됨", "ATL 최근 5경기 실점 110.4, 상대 3P% 32.3%로 외곽 수비 양호", "<b>Flemings 🔥</b> 최근 5경기 14.8점 FG 61%, 출전 33분으로 증가. 라인도 ATL 쪽으로 1점 이동"],
+   "risk": "CHA 최근 5경기 득점 114.8, 3P% <b>42.9%</b>(시즌 34.3%)로 뜨거움, 2연승. 3P%는 평균 회귀 가능성이 크지만 계속되면 위험. 모델-시장 차이 +5.7"},
+  "NO@BKN": {"stars": 0, "verdict": "약함", "reasons": ["NO <b>6연패</b>, L10 1-9, 최근 5경기 득점 101.8", "BKN 최근 5경기 실점 103.2, 상대 3P% 30.5%", "<b>Demin 🔥</b> 최근 4경기 15.8점"], "risk": "BKN 최근 5경기 득점 104.4로 공격력 약함"},
+  "DET@CHI": {"stars": 0, "verdict": "약함", "reasons": ["DET L10 4-6, Cade·Duren 결장", "CHI 홈, 최근 6경기 3승"], "risk": "CHI Caleb Wilson·P. Williams 미정"},
+  "IND@UTAH": {"stars": 0, "verdict": "약함", "reasons": ["IND L10 <b>7-3</b>, 점수차 +11.7", "UTAH는 Peterson 결장, Markkanen 미정(종아리)"], "risk": "Markkanen이 나오면 UTAH 쪽 가치 상승. UTAH 홈"},
+  "POR@WSH": {"stars": 0, "verdict": "약함 · Davis 확인", "reasons": ["POR L10 3-7, Lillard 장기 결장", "WSH 홈"], "risk": "WSH Davis·George 둘 다 미정. 둘 다 빠지면 픽 접기"},
+  "PHX@DAL": {"stars": 0, "verdict": "약함", "reasons": ["DAL 3연승, L10 점수차 +5.0", "PHX Brooks 장기 결장"], "risk": "DAL Irving·PJ Washington 결장, Naji Marshall 미정"},
+  "TOR@ORL": {"stars": 0, "verdict": "약함", "reasons": ["ORL L10 6-4, 점수차 +6.2", "TOR Barnes·Kawhi 결장, 2연패"], "risk": "ORL도 Banchero·Franz 결장, 퐁당퐁당"}
+ }
+}

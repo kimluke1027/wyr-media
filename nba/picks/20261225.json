@@ -11,7 +11,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "game",
-   "p": 0.509
+   "p": 0.509,
+   "result": "W",
+   "profit": 0.89,
+   "score": "SA 93 - 91 NY",
+   "close_line": 4.5,
+   "clv": 1.0
   },
   {
    "game": "MIA@BOS",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.509
+   "p": 0.509,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MIA 85 - 131 BOS",
+   "close_line": -6.5,
+   "clv": 0.0
   },
   {
    "game": "PHI@LAL",
@@ -31,7 +41,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.556
+   "p": 0.556,
+   "result": "L",
+   "profit": -1,
+   "score": "PHI 126 - 104 LAL",
+   "close_line": -2.5,
+   "clv": 3.5
   },
   {
    "game": "OKC@MIN",
@@ -41,7 +56,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "top",
-   "p": 0.556
+   "p": 0.556,
+   "result": "W",
+   "profit": 0.89,
+   "score": "OKC 114 - 107 MIN",
+   "close_line": 3.5,
+   "clv": 2.0
   },
   {
    "game": "DEN@GS",
@@ -51,7 +71,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.535
+   "p": 0.535,
+   "result": "L",
+   "profit": -1,
+   "score": "DEN 116 - 108 GS",
+   "close_line": 3.5,
+   "clv": 1.5
   }
  ]
 }

@@ -1,0 +1,87 @@
+{
+ "date_us": "20261226",
+ "made_kst": "2026-12-26 18:50",
+ "note": "★ 2개(MEM -8.5, ATL -5.5). 토털 패스.",
+ "picks": [
+  {
+   "game": "POR@WSH",
+   "type": "spread",
+   "side": "WSH",
+   "line": 5.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.514
+  },
+  {
+   "game": "CHA@ATL",
+   "type": "spread",
+   "side": "ATL",
+   "line": -5.5,
+   "odds": 1.93,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.538
+  },
+  {
+   "game": "IND@UTAH",
+   "type": "spread",
+   "side": "IND",
+   "line": -3.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.522
+  },
+  {
+   "game": "NO@BKN",
+   "type": "spread",
+   "side": "BKN",
+   "line": -2,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.524
+  },
+  {
+   "game": "TOR@ORL",
+   "type": "spread",
+   "side": "ORL",
+   "line": -3.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.508
+  },
+  {
+   "game": "DET@CHI",
+   "type": "spread",
+   "side": "CHI",
+   "line": 3.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.523
+  },
+  {
+   "game": "PHX@DAL",
+   "type": "spread",
+   "side": "DAL",
+   "line": -3.5,
+   "odds": 1.93,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.509
+  },
+  {
+   "game": "MEM@LAC",
+   "type": "spread",
+   "side": "MEM",
+   "line": -8.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.54
+  }
+ ]
+}
