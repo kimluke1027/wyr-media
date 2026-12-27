@@ -21,6 +21,7 @@ import re
 import sys
 import html as htmllib
 import unicodedata
+import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -56,11 +57,22 @@ MOVE_WARN = 1.5         # 오픈 대비 라인 이동 경고 기준
 MULTI_STAR = 1.25       # 비중 4점 이상 신규 결장 2명+ → 영향 가중
 
 
-def get(url, as_json=True):
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        data = r.read().decode("utf-8", "replace")
-    return json.loads(data) if as_json else data
+def get(url, as_json=True, tries=4):
+    """HTTP GET. 403/429/5xx·네트워크 오류는 점점 길게 쉬면서 재시도 (ESPN이 연속 요청을 가끔 막음)."""
+    import time
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                data = r.read().decode("utf-8", "replace")
+            return json.loads(data) if as_json else data
+        except urllib.error.HTTPError as e:
+            if e.code not in (403, 429, 500, 502, 503, 504) or k == tries - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if k == tries - 1:
+                raise
+        time.sleep(2 * (k + 1))
 
 
 def norm(name):
