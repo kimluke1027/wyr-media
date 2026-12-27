@@ -1,0 +1,127 @@
+{
+ "date_us": "20261227",
+ "made_kst": "2026-12-27 17:25",
+ "note": "🔥 규칙 변경: 모델 의심 픽 제외. 배당 1.91 기준(북 배당 미수집).",
+ "picks": [
+  {
+   "game": "OKC@HOU",
+   "type": "spread",
+   "side": "HOU",
+   "line": -16.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.51
+  },
+  {
+   "game": "WSH@CLE",
+   "type": "spread",
+   "side": "WSH",
+   "line": 11.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.521
+  },
+  {
+   "game": "CHA@MIA",
+   "type": "spread",
+   "side": "CHA",
+   "line": 9.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.525
+  },
+  {
+   "game": "BKN@NY",
+   "type": "spread",
+   "side": "BKN",
+   "line": 11.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.541
+  },
+  {
+   "game": "MIL@ORL",
+   "type": "spread",
+   "side": "ORL",
+   "line": -7.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.554
+  },
+  {
+   "game": "UTAH@SAC",
+   "type": "spread",
+   "side": "SAC",
+   "line": 2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.529
+  },
+  {
+   "game": "POR@DET",
+   "type": "spread",
+   "side": "DET",
+   "line": -3.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.501
+  },
+  {
+   "game": "ATL@SA",
+   "type": "spread",
+   "side": "ATL",
+   "line": 5.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.512
+  },
+  {
+   "game": "IND@DEN",
+   "type": "spread",
+   "side": "IND",
+   "line": 9.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.577
+  },
+  {
+   "game": "MIN@GS",
+   "type": "spread",
+   "side": "GS",
+   "line": 1.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.564
+  },
+  {
+   "game": "PHI@LAC",
+   "type": "spread",
+   "side": "LAC",
+   "line": 8.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.522
+  },
+  {
+   "game": "MEM@LAL",
+   "type": "spread",
+   "side": "MEM",
+   "line": 2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.522
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "headline": "<b>어제 6승 2패 +3.46u</b> (🔥 MEM ✅, ATL ❌). 누적 24승 14패 +8.68u. <b>오늘부터 🔥 선정 규칙 변경</b>: 모델이 시장과 5점 넘게 다른 픽(모델 의심)은 🔥에서 뺍니다. 🔥 픽은 지금까지 9승 9패, 시장과 가까운 일반 픽은 15승 5패였습니다. 오늘 🔥는 SAC +2.5, MEM +2.5, 둘 다 약함. 12경기 중 백투백 팀이 11개라 피로 변수가 큰 날입니다. ※ Action Network에 내일 경기 북 배당이 아직 없어 배당은 1.91 기준.",
+ "top": ["UTAH@SAC", "MEM@LAL"],
+ "watch": ["<b>Doncic</b>(LAL, 대퇴 타박상 결장 유력)", "<b>Wembanyama</b>(SA, 발목 결장 유력, 팁오프 2시간 전 발표)", "<b>SGA</b>(OKC) 결장 확정(발목). Hartenstein·Caruso도 결장 → HOU −16.5까지 이동, 패스", "<b>Coby White·Grayson Allen·Diabate</b>(CHA) 모두 결장, 백투백"],
+ "inj_override": {"Luka Doncic": "결장 유력", "Victor Wembanyama": "결장 유력", "Coby White": "결장", "Grayson Allen": "결장", "Moussa Diabate": "결장"},
+ "games": {
+  "UTAH@SAC": {"stars": 0, "verdict": "약함 (52.9%)",
+   "reasons": ["UTAH는 <b>백투백</b>(어제 IND전 114-118 패), SAC는 휴식", "UTAH 최근 5경기 실점 <b>125.2</b>, 상대 3P% 42.9% 허용", "<b>Keyonte George 🧊</b> 최근 5경기 16.2점 FG 38%, 3P 25%", "UTAH L10 3-7, Peterson 장기 결장에 Nurkic도 결장"],
+   "risk": "SAC 3연패, 최근 5경기 실점 119.4. <b>Acuff 🧊</b> 최근 5경기 FG 36%"},
+  "MEM@LAL": {"stars": 0, "verdict": "약함 (52.2%)",
+   "reasons": ["LAL <b>Doncic 결장 유력</b>(대퇴 타박상), 2연패. 최근 5경기 실점 117.6", "MEM 3연승, L10 7-3. 최근 5경기 실점 106.0, 상대 3P% 32.9%", "MEM은 백투백이지만 어제 경기도 LA(LAC전 122-100)라 <b>이동 없음</b>", "Doncic 없이 치른 크리스마스 PHI전에서 LAL 104-126 대패"],
+   "risk": "MEM 최근 5경기 턴오버 17.4개. Boozer 복귀 후 FG 35%. Doncic이 깜짝 출전하면 픽 접기"},
+  "IND@DEN": {"stars": 0, "verdict": "모델 의심 −11.7 · 🔥 제외", "reasons": ["IND L10 7-3, 점수차 +10.4", "DEN Hachimura·DeRozan 결장"], "risk": "IND 백투백(어제 UTAH 원정), DEN 홈 3연승에 Jokic. 모델-시장 차이가 너무 큼"},
+  "MIN@GS": {"stars": 0, "verdict": "모델 의심 +9.7 · 🔥 제외", "reasons": ["MIN Edwards·Shannon·Hyland 결장, Kuminga 미정", "GS 홈"], "risk": "GS 3연패, Curry 팔꿈치 상태"},
+  "MIL@ORL": {"stars": 0, "verdict": "모델 의심 +8.1 · 🔥 제외", "reasons": ["MIL 6연패, Jaquez·Kuzma·Turner 결장", "ORL L10 6-4"], "risk": "ORL 백투백(어제 TOR전), Banchero·Franz 결장"},
+  "BKN@NY": {"stars": 0, "verdict": "모델 의심 −6.1 · 🔥 제외", "reasons": ["NY 4연패", "BKN L10 6-4"], "risk": "BKN 백투백, 11.5점 큰 핸디캡"},
+  "CHA@MIA": {"stars": 0, "verdict": "약함", "reasons": ["CHA 3연승, Naz Reid 🔥 최근 5경기 22.6점", "MIA 2연패, 최근 5경기 실점 121.8"], "risk": "CHA 백투백에 White·Allen·Diabate 모두 결장 → 모델 확률보다 낮게 봐야 함"},
+  "PHI@LAC": {"stars": 0, "verdict": "약함", "reasons": ["LAC는 Garland 미정, Isaiah Jackson 결장", "PHI Jaylen Brown 최근 4경기 FG 38%"], "risk": "LAC 백투백(어제 MEM전 22점 차 패), L10 1-9"},
+  "WSH@CLE": {"stars": 0, "verdict": "약함", "reasons": ["WSH 백투백, Davis·George 미정", "CLE 3연승"], "risk": "11.5점 큰 핸디캡"},
+  "ATL@SA": {"stars": 0, "verdict": "약함 · Wemby 확인", "reasons": ["SA Wembanyama 결장 유력(발목)", "ATL 백투백(어제 CHA전 패)"], "risk": "Wemby 상태에 따라 라인 크게 이동"},
+  "OKC@HOU": {"stars": 0, "verdict": "약함 · 패스 권장", "reasons": ["OKC SGA·Hartenstein·Caruso 결장, 라인이 이미 8점 이동"], "risk": "16.5점 초대형 핸디캡"},
+  "POR@DET": {"stars": 0, "verdict": "약함", "reasons": ["POR 3연패, 백투백"], "risk": "DET도 백투백, Collins·Duren 미정"}
+ }
+}

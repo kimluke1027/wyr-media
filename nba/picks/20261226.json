@@ -11,7 +11,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.514
+   "p": 0.514,
+   "result": "W",
+   "profit": 0.91,
+   "score": "POR 113 - 123 WSH",
+   "close_line": 7.5,
+   "clv": -2.0
   },
   {
    "game": "CHA@ATL",
@@ -21,7 +26,12 @@
    "odds": 1.93,
    "stars": 1,
    "tier": "top",
-   "p": 0.538
+   "p": 0.538,
+   "result": "L",
+   "profit": -1,
+   "score": "CHA 111 - 107 ATL",
+   "close_line": -5.5,
+   "clv": 0.0
   },
   {
    "game": "IND@UTAH",
@@ -31,7 +41,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "game",
-   "p": 0.522
+   "p": 0.522,
+   "result": "W",
+   "profit": 0.89,
+   "score": "IND 118 - 114 UTAH",
+   "close_line": -2.5,
+   "clv": -1.0
   },
   {
    "game": "NO@BKN",
@@ -41,7 +56,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.524
+   "p": 0.524,
+   "result": "W",
+   "profit": 0.91,
+   "score": "NO 110 - 113 BKN",
+   "close_line": -2.5,
+   "clv": 0.5
   },
   {
    "game": "TOR@ORL",
@@ -51,7 +71,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.508
+   "p": 0.508,
+   "result": "W",
+   "profit": 0.91,
+   "score": "TOR 84 - 94 ORL",
+   "close_line": -4.5,
+   "clv": 1.0
   },
   {
    "game": "DET@CHI",
@@ -61,7 +86,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.523
+   "p": 0.523,
+   "result": "L",
+   "profit": -1,
+   "score": "DET 115 - 106 CHI",
+   "close_line": 4.5,
+   "clv": -1.0
   },
   {
    "game": "PHX@DAL",
@@ -71,7 +101,12 @@
    "odds": 1.93,
    "stars": 1,
    "tier": "game",
-   "p": 0.509
+   "p": 0.509,
+   "result": "W",
+   "profit": 0.93,
+   "score": "PHX 109 - 117 DAL",
+   "close_line": -2.5,
+   "clv": -1.0
   },
   {
    "game": "MEM@LAC",
@@ -81,7 +116,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.54
+   "p": 0.54,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MEM 122 - 100 LAC",
+   "close_line": -9.5,
+   "clv": 1.0
   }
  ]
 }
