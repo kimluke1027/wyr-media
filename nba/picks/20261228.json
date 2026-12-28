@@ -1,0 +1,47 @@
+{
+ "date_us": "20261228",
+ "made_kst": "2026-12-29 01:40",
+ "note": "4경기, 전부 53% 미만.",
+ "picks": [
+  {
+   "game": "NO@TOR",
+   "type": "spread",
+   "side": "NO",
+   "line": 3.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.5
+  },
+  {
+   "game": "CLE@BOS",
+   "type": "spread",
+   "side": "BOS",
+   "line": -10.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.529
+  },
+  {
+   "game": "GS@PHX",
+   "type": "spread",
+   "side": "PHX",
+   "line": -9.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.52
+  },
+  {
+   "game": "MIN@DEN",
+   "type": "spread",
+   "side": "MIN",
+   "line": 5.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.513
+  }
+ ]
+}

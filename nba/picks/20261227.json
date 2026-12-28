@@ -11,7 +11,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.51
+   "p": 0.51,
+   "result": "L",
+   "profit": -1,
+   "score": "OKC 119 - 102 HOU",
+   "close_line": -17.5,
+   "clv": 1.0
   },
   {
    "game": "WSH@CLE",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.521
+   "p": 0.521,
+   "result": "L",
+   "profit": -1,
+   "score": "WSH 104 - 123 CLE",
+   "close_line": 10.5,
+   "clv": 1.0
   },
   {
    "game": "CHA@MIA",
@@ -31,7 +41,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.525
+   "p": 0.525,
+   "result": "W",
+   "profit": 0.91,
+   "score": "CHA 129 - 123 MIA",
+   "close_line": 10.5,
+   "clv": -1.0
   },
   {
    "game": "BKN@NY",
@@ -41,7 +56,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.541
+   "p": 0.541,
+   "result": "W",
+   "profit": 0.91,
+   "score": "BKN 106 - 115 NY",
+   "close_line": 11.5,
+   "clv": 0.0
   },
   {
    "game": "MIL@ORL",
@@ -51,7 +71,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.554
+   "p": 0.554,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MIL 92 - 113 ORL",
+   "close_line": -8.5,
+   "clv": 1.0
   },
   {
    "game": "UTAH@SAC",
@@ -61,7 +86,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.529
+   "p": 0.529,
+   "result": "L",
+   "profit": -1,
+   "score": "UTAH 122 - 117 SAC",
+   "close_line": 3.5,
+   "clv": -1.0
   },
   {
    "game": "POR@DET",
@@ -71,7 +101,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.501
+   "p": 0.501,
+   "result": "W",
+   "profit": 0.91,
+   "score": "POR 97 - 104 DET",
+   "close_line": -1.5,
+   "clv": -2.0
   },
   {
    "game": "ATL@SA",
@@ -81,7 +116,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.512
+   "p": 0.512,
+   "result": "L",
+   "profit": -1,
+   "score": "ATL 96 - 132 SA",
+   "close_line": 5.5,
+   "clv": 0.0
   },
   {
    "game": "IND@DEN",
@@ -91,7 +131,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.577
+   "p": 0.577,
+   "result": "L",
+   "profit": -1,
+   "score": "IND 102 - 125 DEN",
+   "close_line": 12.5,
+   "clv": -3.0
   },
   {
    "game": "MIN@GS",
@@ -101,7 +146,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.564
+   "p": 0.564,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MIN 104 - 105 GS",
+   "close_line": -1.5,
+   "clv": 3.0
   },
   {
    "game": "PHI@LAC",
@@ -111,7 +161,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.522
+   "p": 0.522,
+   "result": "W",
+   "profit": 0.91,
+   "score": "PHI 119 - 117 LAC",
+   "close_line": 11.5,
+   "clv": -3.0
   },
   {
    "game": "MEM@LAL",
@@ -121,7 +176,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.522
+   "p": 0.522,
+   "result": "L",
+   "profit": -1,
+   "score": "MEM 98 - 110 LAL",
+   "close_line": 1.5,
+   "clv": 1.0
   }
  ]
 }

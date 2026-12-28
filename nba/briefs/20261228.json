@@ -1,0 +1,15 @@
+{
+ "headline": "<b>어제 6승 6패 −0.54u</b> (🔥 SAC ❌, MEM ❌). 누적 30승 20패 +8.14u. 오늘은 4경기뿐이고 53% 넘는 픽이 없어 <b>전부 약함</b>입니다. 🔥는 BOS −10.5, PHX −9.5. 둘 다 백투백 원정팀을 상대하는 큰 핸디캡이라 소액만, 아니면 관망.",
+ "top": ["CLE@BOS", "GS@PHX"],
+ "watch": ["<b>Curry·Draymond·Horford</b>(GS) 결장: 백투백 원정, 라인에 이미 반영(PHX −9.5)", "<b>Kuminga·Shannon</b>(MIN) 결장 유력, Hyland 미정 · <b>Hachimura</b>(DEN) 미정", "<b>Battle</b>(TOR) 미정"],
+ "games": {
+  "CLE@BOS": {"stars": 0, "verdict": "약함 (52.9%)",
+   "reasons": ["BOS 7연승, 최근 5경기 득점 <b>123.8</b>(시즌 113.5), 득실 +14.4", "<b>Tatum 🔥</b> 최근 5경기 32.4점, 3P 40%(경기당 11개 시도), ±+12.2", "CLE는 <b>백투백 원정</b>(어제 홈에서 WSH전 123-104 승 후 이동)", "BOS 결장자 없음"],
+   "risk": "CLE 4연승, 최근 5경기 3P% 40.0%. 어제 Mitchell 34점·Harden 29점. 10.5점은 큰 숫자라 백도어 위험"},
+  "GS@PHX": {"stars": 0, "verdict": "약함 (52.0%)",
+   "reasons": ["GS <b>Curry(팔꿈치)·Draymond·Horford·Melton 결장</b>, 어제 홈 MIN전(105-104 승) 후 <b>백투백 원정</b>", "<b>Booker 🔥</b> 최근 5경기 33.2점, 3P 43%", "GS 최근 5경기 3P% 31.3%(시즌 35.8%)", "라인이 PHX 쪽으로 1점 이동"],
+   "risk": "PHX 2연패, 최근 5경기 득점 106.8. GS Lendeborg 어제 28점. Curry 결장은 이미 라인에 반영"},
+  "MIN@DEN": {"stars": 0, "verdict": "약함", "reasons": ["MIN Gobert 🔥 최근 5경기 15.2점 13.8리", "DEN도 백투백(어제 IND전)"], "risk": "DEN 4연승, 최근 5경기 실점 104.4. MIN Kuminga·Shannon 결장 유력, Dosunmu 🧊"},
+  "NO@TOR": {"stars": 0, "verdict": "약함 · 관망", "reasons": ["양 팀 모두 부진(NO 6연패, TOR 3연패). 모델 50%"], "risk": "동전 던지기"}
+ }
+}
