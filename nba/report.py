@@ -149,6 +149,23 @@ def stars_html(n, verdict):
     return f'<span class="stars">{s}</span><span class="verdict">{esc(verdict)}</span>'
 
 
+def h2h_html(g):
+    """상대전적 바: 시즌별 홈팀 기준 승패 + 경기별 스코어 칩"""
+    x = g.get("h2h")
+    if not x:
+        return ""
+    parts = []
+    for key, name in (("this", "이번 시즌"), ("last", "지난 시즌")):
+        d = x[key]
+        if not d["games"]:
+            parts.append(f'<span class="hs">{name} <b>맞대결 없음</b></span>')
+            continue
+        chips = "".join(f'<span class="hc {"w" if r["win"] else "l"}">{r["date"][3:]} @{r["at"]} {r["pf"]}-{r["pa"]}</span>'
+                        for r in d["games"])
+        parts.append(f'<span class="hs">{name} {x["home"]} <b>{d["w"]}승 {d["l"]}패</b> ({d["avg_margin"]:+})</span>{chips}')
+    return f'<div class="h2h"><label>상대전적 ({x["home"]} 기준)</label>{"".join(parts)}</div>'
+
+
 def game_card(g, b, override, is_top):
     h, a = g["teams"]["home"], g["teams"]["away"]
     bk, m, pk = g.get("books") or {}, g["model"], g["pick"]
@@ -200,6 +217,7 @@ def game_card(g, b, override, is_top):
     <div class="ob"><label>언더오버 기준점</label><div>{tm_txt}</div><small>{tm_odds}</small></div>
     <div class="ob mv"><label>라인 이동 (오픈→현재)</label><div class="mvt">{move_text(g)}</div><small>모델 예상 {a["abbr"]} {m["score"]["away"]}-{m["score"]["home"]} {h["abbr"]}</small></div>
   </div>
+  {h2h_html(g)}
   <div class="two">
     <div><div class="sec">결장 · {a["abbr"]}</div>{injuries_html(a, override)}</div>
     <div><div class="sec">결장 · {h["abbr"]}</div>{injuries_html(h, override)}</div>
@@ -291,6 +309,12 @@ th{font-size:8.5px;color:#64748b;font-weight:600;background:#f8fafc}
 .ob b{font-size:12.5px;color:#0b1730}
 .ob small{color:#64748b;font-size:8px}
 .mvt{font-size:9px!important;font-weight:600}
+.h2h{margin:6px 0 4px;font-size:10px;color:#475569;display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.h2h label{font-weight:700;color:#0f172a;margin-right:4px}
+.h2h .hs{margin:0 4px 0 6px}
+.h2h .hc{padding:1px 5px;border-radius:4px;font-size:9px}
+.h2h .hc.w{background:#dcfce7;color:#166534}
+.h2h .hc.l{background:#fee2e2;color:#991b1b}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sec{font-size:8px;color:#64748b;font-weight:700;margin-bottom:2px;text-transform:uppercase}
 .inj{display:flex;align-items:center;gap:5px;padding:1px 6px;margin:1.5px 0;border-radius:5px;border-left:3px solid}

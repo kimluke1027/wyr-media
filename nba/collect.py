@@ -120,6 +120,40 @@ def team_schedule(tid):
     return games
 
 
+def season_schedule(tid, season):
+    """지난 시즌 등 특정 시즌 정규시즌 일정 (상대전적용)"""
+    try:
+        evs = get(f"{ESPN}/teams/{tid}/schedule?season={season}")["events"]
+    except Exception:  # noqa: BLE001
+        return []
+    out = []
+    for e in evs:
+        c = e["competitions"][0]
+        if not c["status"]["type"]["completed"] or e.get("seasonType", {}).get("type") != 2:
+            continue
+        me = next(t for t in c["competitors"] if t["team"]["id"] == str(tid))
+        op = next(t for t in c["competitors"] if t["team"]["id"] != str(tid))
+        out.append({"date": e["date"], "home": me["homeAway"] == "home", "opp": op["team"]["abbreviation"],
+                    "pf": float(me["score"]["value"]), "pa": float(op["score"]["value"])})
+    return out
+
+
+def h2h(home_tid, home_abbr, home_games, away_abbr, season_year):
+    """상대전적 (홈팀 기준): 이번 시즌 + 지난 시즌. 경기별 날짜(KST)·장소·스코어"""
+    def pack(games):
+        gs = [g for g in games if g["opp"] == away_abbr]
+        rows = []
+        for g in gs:
+            d = datetime.fromisoformat(g["date"].replace("Z", "+00:00")).astimezone(KST)
+            rows.append({"date": d.strftime("%y/%m/%d"), "at": home_abbr if g["home"] else away_abbr,
+                         "pf": int(g["pf"]), "pa": int(g["pa"]), "win": g["pf"] > g["pa"]})
+        w = sum(r["win"] for r in rows)
+        margin = round(sum(r["pf"] - r["pa"] for r in rows) / len(rows), 1) if rows else None
+        return {"w": w, "l": len(rows) - w, "avg_margin": margin, "games": rows}
+    return {"home": home_abbr, "away": away_abbr, "this": pack(home_games),
+            "last": pack(season_schedule(home_tid, season_year - 1))}
+
+
 def recent_players(tid, games, n=3):
     """최근 n경기에 실제로 뛴 선수 이름(정규화) 집합"""
     played = set()
@@ -519,6 +553,8 @@ def main():
                 "lineup": rw_team.get("lineup"), "starters": rw_team.get("starters", []),
             }
         h, a = g["teams"]["home"], g["teams"]["away"]
+        home_tid = next(t["team"]["id"] for t in c["competitors"] if t["homeAway"] == "home")
+        g["h2h"] = h2h(home_tid, h["abbr"], sched.get(home_tid, []), a["abbr"], e.get("season", {}).get("year", 2027))
         adj = {"home_adv": HOME_ADV}
         for side, sign in (("home", 1), ("away", -1)):
             t = g["teams"][side]
@@ -628,6 +664,19 @@ def best_pick(g, h, a, books, line, ou, fin_margin, fin_total):
     return b
 
 
+def h2h_text(x):
+    """상대전적 한 줄 (홈팀 기준 승패, 경기별 스코어)"""
+    out = []
+    for key, name in (("this", "이번 시즌"), ("last", "지난 시즌")):
+        d = x[key]
+        if not d["games"]:
+            out.append(f"{name} 맞대결 없음")
+            continue
+        gs = ", ".join(f"{r['date'][3:]} @{r['at']} {x['home']} {r['pf']}-{r['pa']}{'승' if r['win'] else '패'}" for r in d["games"])
+        out.append(f"{name} {x['home']} {d['w']}승 {d['l']}패 (평균 {d['avg_margin']:+}) [{gs}]")
+    return "상대전적: " + " · ".join(out)
+
+
 def render(res):
     L = [f"# NBA 데이터 시트 — 미국 {res['date_us']} (생성 {res['generated_kst']} KST)", ""]
     if res["source_errors"]:
@@ -657,6 +706,8 @@ def render(res):
             L.append("  - 북별: " + " | ".join(
                 f"{k} {v.get('ml_away','-')}/{v.get('ml_home','-')} O/U {v.get('tot_over',('-',))[0]}"
                 for k, v in b["by_book"].items()))
+        if g.get("h2h"):
+            L.append("- " + h2h_text(g["h2h"]))
         for side, t in (("원정", a), ("홈", h)):
             s, l = t["season"], t["l10"]
             pt = t.get("pattern", {})
