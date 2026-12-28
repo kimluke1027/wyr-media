@@ -4,7 +4,7 @@
  "watch": ["<b>Curry·Draymond·Horford</b>(GS) 결장: 백투백 원정, 라인에 이미 반영(PHX −9.5)", "<b>Kuminga·Shannon</b>(MIN) 결장 유력, Hyland 미정 · <b>Hachimura</b>(DEN) 미정", "<b>Battle</b>(TOR) 미정"],
  "games": {
   "CLE@BOS": {"stars": 0, "verdict": "약함 (52.9%)",
-   "reasons": ["BOS 7연승, 최근 5경기 득점 <b>123.8</b>(시즌 113.5), 득실 +14.4", "<b>Tatum 🔥</b> 최근 5경기 32.4점, 3P 40%(경기당 11개 시도), ±+12.2", "CLE는 <b>백투백 원정</b>(어제 홈에서 WSH전 123-104 승 후 이동)", "BOS 결장자 없음"],
+   "reasons": ["BOS <b>12연승</b>(L10 10-0), 최근 5경기 득점 <b>123.8</b>(시즌 113.5), 득실 +14.4", "<b>Tatum 🔥</b> 최근 5경기 32.4점, 3P 40%(경기당 11개 시도), ±+12.2", "CLE는 <b>백투백 원정</b>(어제 홈에서 WSH전 123-104 승 후 이동)", "BOS 결장자 없음"],
    "risk": "CLE 4연승, 최근 5경기 3P% 40.0%. 어제 Mitchell 34점·Harden 29점. 10.5점은 큰 숫자라 백도어 위험"},
   "GS@PHX": {"stars": 0, "verdict": "약함 (52.0%)",
    "reasons": ["GS <b>Curry(팔꿈치)·Draymond·Horford·Melton 결장</b>, 어제 홈 MIN전(105-104 승) 후 <b>백투백 원정</b>", "<b>Booker 🔥</b> 최근 5경기 33.2점, 3P 43%", "GS 최근 5경기 3P% 31.3%(시즌 35.8%)", "라인이 PHX 쪽으로 1점 이동"],

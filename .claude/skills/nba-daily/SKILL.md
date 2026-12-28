@@ -116,7 +116,7 @@ python3 nba/collect.py            # 또는 python3 nba/collect.py YYYYMMDD (미�
    - `games`: 경기 키 → `stars`, `verdict`(확신도 문구), `reasons`(근거 불렛 3~5개, 숫자 인용), `risk`, 선택 `note`
 2. `python3 nba/report.py YYYYMMDD` 실행 → `nba/reports/YYYYMMDD.pdf` 생성 (팀 로고 `nba/assets/logos`, 폰트 Pretendard `nba/assets/fonts`).
 3. 렌더링을 `pdftoppm -r 70`으로 한 번 확인한 뒤 SendUserFile로 PDF를 보낸다(display: render).
-4. 채팅에는 🔥 픽과 핵심 체크만 짧게 쓰고 상세는 PDF로 대신한다.
+4. **채팅에도 4단계 형식의 전체 분석(경기별 블록: 전적·흐름, 승패 배당, 핸디캡·언더오버 기준점, 결장, 🎯 픽과 근거·리스크)을 반드시 쓴다.** PDF는 함께 첨부하는 보조 자료이고, PDF만 보내고 채팅을 줄이면 안 된다 (사용자 요청 12/29).
 
 ## 5. 픽 기록 (매번 필수)
 
