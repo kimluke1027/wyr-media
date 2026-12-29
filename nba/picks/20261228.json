@@ -11,7 +11,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.5
+   "p": 0.5,
+   "result": "L",
+   "profit": -1,
+   "score": "NO 95 - 108 TOR",
+   "close_line": 4.5,
+   "clv": -1.0
   },
   {
    "game": "CLE@BOS",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.529
+   "p": 0.529,
+   "result": "W",
+   "profit": 0.91,
+   "score": "CLE 120 - 134 BOS",
+   "close_line": -10.5,
+   "clv": 0.0
   },
   {
    "game": "GS@PHX",
@@ -31,7 +41,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.52
+   "p": 0.52,
+   "result": "L",
+   "profit": -1,
+   "score": "GS 107 - 110 PHX",
+   "close_line": -8.5,
+   "clv": -1.0
   },
   {
    "game": "MIN@DEN",
@@ -41,7 +56,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.513
+   "p": 0.513,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MIN 113 - 101 DEN",
+   "close_line": 6.5,
+   "clv": -1.0
   }
  ]
 }

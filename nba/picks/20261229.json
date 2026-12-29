@@ -1,0 +1,97 @@
+{
+ "date_us": "20261229",
+ "made_kst": "2026-12-29 16:40",
+ "note": "🔥는 모델 의심 제외 규칙 적용",
+ "picks": [
+  {
+   "game": "CHI@ATL",
+   "type": "spread",
+   "side": "CHI",
+   "line": 5.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.516
+  },
+  {
+   "game": "ORL@CHA",
+   "type": "spread",
+   "side": "ORL",
+   "line": 1.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.539
+  },
+  {
+   "game": "LAC@IND",
+   "type": "spread",
+   "side": "IND",
+   "line": -7.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.525
+  },
+  {
+   "game": "MIA@DAL",
+   "type": "spread",
+   "side": "DAL",
+   "line": 1.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.548
+  },
+  {
+   "game": "SA@MEM",
+   "type": "spread",
+   "side": "MEM",
+   "line": 4.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.535
+  },
+  {
+   "game": "MIL@OKC",
+   "type": "spread",
+   "side": "OKC",
+   "line": -12.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.535
+  },
+  {
+   "game": "BKN@POR",
+   "type": "spread",
+   "side": "BKN",
+   "line": 6.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.531
+  },
+  {
+   "game": "PHI@SAC",
+   "type": "spread",
+   "side": "SAC",
+   "line": 8.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.534
+  },
+  {
+   "game": "HOU@LAL",
+   "type": "spread",
+   "side": "HOU",
+   "line": -2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.505
+  }
+ ]
+}

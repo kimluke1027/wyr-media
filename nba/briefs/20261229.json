@@ -1,0 +1,20 @@
+{
+ "headline": "<b>어제 2승 2패 −0.18u</b> (🔥 BOS ✅, PHX ❌ 3점 차). 누적 32승 22패 +7.96u. 오늘 9경기. 🔥는 모델 의심을 뺀 <b>BKN +6.5</b>, <b>IND −7.5</b>. 둘 다 약함이라 소액만. DAL·ORL·MEM·OKC·SAC는 모델 의심이라 제외.",
+ "top": ["BKN@POR", "LAC@IND"],
+ "watch": ["<b>Wembanyama</b>(SA) 미정(발목) · <b>Doncic</b>(LAL) 미정(대퇴)", "<b>Embiid·LeBron</b>(PHI) 둘 다 미정 · <b>Siakam</b>(IND)·<b>Garland</b>(LAC) 미정", "<b>Clingan</b>(POR) 미정 · <b>Coby White</b>(CHA) 결장 · <b>Kuzma</b>(MIL) 결장"],
+ "games": {
+  "BKN@POR": {"stars": 0, "verdict": "약함 (53.1%)",
+   "reasons": ["POR <b>4연패</b>, 최근 10경기 2-8 (점수차 −8.2), <b>Lillard 결장</b>", "POR <b>Avdija 🧊</b> 최근 5경기 FG 32%, 3P 10%", "BKN 최근 5경기 실점 <b>103.2</b>(시즌 114.1), 상대 3P% 30.5%", "이번 시즌 맞대결 BKN 112-95 승(12/22 홈)"],
+   "risk": "POR Camara 최근 5경기 20.2점, 3P 44%. Clingan이 나오면 POR 골밑 보강. BKN 원정 7-9"},
+  "LAC@IND": {"stars": 0, "verdict": "약함 (52.5%)",
+   "reasons": ["LAC <b>원정 1-14</b>, 최근 10경기 1-9 (점수차 −11.9)", "LAC 최근 5경기 실점 <b>121.6</b>", "IND 최근 5경기 3P% <b>41.6%</b>, Nesmith 🔥 최근 4경기 20.2점 3P 56%", "이번 시즌 맞대결 IND 132-124 승(12/21 원정)", "라인이 IND 쪽으로 1점 이동"],
+   "risk": "<b>Siakam 미정</b>(개인 사유). 결장하면 −7.5는 큰 숫자. Garland 복귀 시 LAC 공격 개선"},
+  "MIA@DAL": {"stars": 0, "verdict": "⚠️ 모델 의심 (54.8%)", "reasons": ["Flagg 🔥 최근 5경기 35.2점 11.6어", "DAL 4연승, MIA 3연패·최근 5경기 실점 126.4"], "risk": "모델−시장 +7.2. 시장은 Kyrie·PJ 결장을 더 크게 봄"},
+  "ORL@CHA": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.9%)", "reasons": ["ORL 원정 12-5", "CHA Coby White 결장"], "risk": "CHA 4연승·최근 10경기 8-2, 상대전적 CHA 우세. 라인 3점 CHA 쪽 이동"},
+  "SA@MEM": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.5%)", "reasons": ["Wemby 미정"], "risk": "SA 5연승·원정 15-2, 상대전적 MEM 1승 4패"},
+  "MIL@OKC": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.5%)", "reasons": ["MIL 6연패, 원정 1-15, Kuzma 결장"], "risk": "12.5점은 큰 숫자, OKC도 주전 다수 장기 결장"},
+  "PHI@SAC": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.4%)", "reasons": ["Embiid·LeBron 둘 다 미정, PHI 최근 10경기 점수차 −7.1"], "risk": "SAC 4-26, 4연패. 둘 다 나오면 PHI 쪽"},
+  "CHI@ATL": {"stars": 0, "verdict": "약함 (51.6%)", "reasons": ["상대전적 CHI 4연승(이번 시즌 125-117 포함)"], "risk": "Claxton 미정"},
+  "HOU@LAL": {"stars": 0, "verdict": "약함 · 관망", "reasons": ["Doncic 미정, 모델 50.5%"], "risk": "Doncic 출전 여부에 따라 라인 크게 움직임"}
+ }
+}
