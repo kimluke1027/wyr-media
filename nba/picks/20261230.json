@@ -1,0 +1,67 @@
+{
+ "date_us": "20261230",
+ "made_kst": "2026-12-30 22:30",
+ "note": "전부 53% 미만, 관망 권장",
+ "picks": [
+  {
+   "game": "NO@DET",
+   "type": "spread",
+   "side": "NO",
+   "line": 9.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.525
+  },
+  {
+   "game": "WSH@TOR",
+   "type": "spread",
+   "side": "TOR",
+   "line": -8,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.514
+  },
+  {
+   "game": "BOS@CHI",
+   "type": "spread",
+   "side": "CHI",
+   "line": 12,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.518
+  },
+  {
+   "game": "PHI@PHX",
+   "type": "spread",
+   "side": "PHX",
+   "line": -4.5,
+   "odds": 1.93,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.506
+  },
+  {
+   "game": "NY@UTAH",
+   "type": "spread",
+   "side": "UTAH",
+   "line": 5.5,
+   "odds": 1.93,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.505
+  },
+  {
+   "game": "HOU@GS",
+   "type": "spread",
+   "side": "GS",
+   "line": 7.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.5
+  }
+ ]
+}

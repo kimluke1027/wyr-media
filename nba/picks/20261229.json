@@ -11,7 +11,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.516
+   "p": 0.516,
+   "result": "W",
+   "profit": 0.91,
+   "score": "CHI 111 - 112 ATL",
+   "close_line": 5.5,
+   "clv": 0.0
   },
   {
    "game": "ORL@CHA",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.539
+   "p": 0.539,
+   "result": "L",
+   "profit": -1,
+   "score": "ORL 79 - 102 CHA",
+   "close_line": 1.5,
+   "clv": 0.0
   },
   {
    "game": "LAC@IND",
@@ -31,7 +41,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.525
+   "p": 0.525,
+   "result": "L",
+   "profit": -1,
+   "score": "LAC 118 - 120 IND",
+   "close_line": -8.5,
+   "clv": 1.0
   },
   {
    "game": "MIA@DAL",
@@ -41,7 +56,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.548
+   "p": 0.548,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MIA 99 - 115 DAL",
+   "close_line": 2.5,
+   "clv": -1.0
   },
   {
    "game": "SA@MEM",
@@ -51,7 +71,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.535
+   "p": 0.535,
+   "result": "L",
+   "profit": -1,
+   "score": "SA 123 - 104 MEM",
+   "close_line": 5.5,
+   "clv": -1.0
   },
   {
    "game": "MIL@OKC",
@@ -61,7 +86,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.535
+   "p": 0.535,
+   "result": "L",
+   "profit": -1,
+   "score": "MIL 104 - 116 OKC",
+   "close_line": -12.5,
+   "clv": 0.0
   },
   {
    "game": "BKN@POR",
@@ -71,7 +101,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.531
+   "p": 0.531,
+   "result": "L",
+   "profit": -1,
+   "score": "BKN 118 - 132 POR",
+   "close_line": 10.5,
+   "clv": -4.0
   },
   {
    "game": "PHI@SAC",
@@ -81,7 +116,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.534
+   "p": 0.534,
+   "result": "L",
+   "profit": -1,
+   "score": "PHI 128 - 85 SAC",
+   "close_line": 10.5,
+   "clv": -2.0
   },
   {
    "game": "HOU@LAL",
@@ -91,7 +131,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.505
+   "p": 0.505,
+   "result": "L",
+   "profit": -1,
+   "score": "HOU 113 - 131 LAL",
+   "close_line": -1.5,
+   "clv": -1.0
   }
  ]
 }

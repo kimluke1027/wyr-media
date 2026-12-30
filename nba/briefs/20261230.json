@@ -1,0 +1,13 @@
+{
+ "headline": "<b>어제 2승 7패 −5.18u</b>, 최악의 날. 미정이던 스타(Wemby·Doncic·Embiid·LeBron·Siakam)가 <b>전원 출전</b>했고, '장기 결장'으로 잡혀 있던 <b>Lillard가 복귀</b>해 24점을 넣었습니다. 누적 34승 29패 +2.78u. 오늘 6경기는 <b>전부 53% 미만이라 관망 권장</b>. 🔥는 형식상 NO +9.5, CHI +12.",
+ "top": ["NO@DET", "BOS@CHI"],
+ "watch": ["<b>트레이드:</b> Anthony Davis → GS, Draymond → WSH (ESPN Shams). 둘 다 오늘 결장", "<b>Curry</b>(GS) 결장(무릎) · <b>Quickley</b>(TOR)·<b>Kyshawn George</b>(WSH) 미정", "<b>Duren</b>(DET)·<b>Saddiq Bey</b>(NO) 미정 · <b>Cade</b>(DET) 장기 결장"],
+ "games": {
+  "NO@DET": {"stars": 0, "verdict": "약함 (52.5%)", "reasons": ["DET <b>Cade·Collins 결장</b>, Duren 미정 → 주전 빅맨 공백", "DET 최근 5경기 실점 113.4(시즌 107.9)로 수비 하락", "9.5점은 큰 숫자, 라인 오픈 −9.5에서 −8.5로 NO 쪽 이동(북 중앙값 9.5)"], "risk": "NO <b>8연패</b>, 최근 5경기 득점 97.8. 상대전적 DET 3연승(평균 +14). Zion ±−15.2"},
+  "BOS@CHI": {"stars": 0, "verdict": "약함 (51.8%)", "reasons": ["CHI 최근 5경기 득점 117.8, 홈", "12점은 NBA에서 매우 큰 원정 핸디캡"], "risk": "BOS <b>13연승</b>, 최근 10경기 +15.1. 이번 시즌 맞대결 CHI 2패(평균 −24.5). CHI 백투백"},
+  "WSH@TOR": {"stars": 0, "verdict": "약함 (51.4%)", "reasons": ["WSH AD 트레이드로 이탈, Draymond 합류 전, K. George 미정"], "risk": "TOR Quickley 미정, 최근 5경기 3P 28.4%. 상대전적 이번 시즌 WSH 2승 1패"},
+  "PHI@PHX": {"stars": 0, "verdict": "약함 · 관망", "reasons": ["PHI 백투백, Jaylen Brown 미정. Booker 🔥 최근 5경기 32.8점"], "risk": "PHI 3연승, 어제 SAC를 43점 차로 대파"},
+  "NY@UTAH": {"stars": 0, "verdict": "약함 · 관망", "reasons": ["UTAH Ace Bailey 🔥 최근 5경기 19.2점 3P 47%, 이번 시즌 맞대결 UTAH 127-114 승"], "risk": "UTAH 홈 3-13, 최근 5경기 실점 122.4. 라인 NY 쪽 1점 이동"},
+  "HOU@GS": {"stars": 0, "verdict": "관망 (50.0%)", "reasons": ["GS Curry·AD 결장, HOU 백투백"], "risk": "Sengun 🔥 최근 5경기 28.4점. 동전 던지기"}
+ }
+}
