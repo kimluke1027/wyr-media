@@ -1,0 +1,16 @@
+{
+ "headline": "<b>어제 4승 2패 +1.66u</b>, 다만 🔥 두 개(NO, CHI)는 다 졌습니다. 누적 38승 31패 +4.44u. 🔥 픽은 10승 16패, 일반 픽은 28승 15패. 오늘 9경기(새해 첫날 03:00부터). 🔥는 모델 의심을 뺀 <b>PHX +2.5</b>, <b>CHA +9</b>. 둘 다 약함.",
+ "top": ["NY@PHX", "SA@CHA"],
+ "watch": ["<b>Garland·Wagler</b>(LAC) 미정 · <b>Hunter·Keegan Murray</b>(SAC) 미정", "<b>MPJ·Saddiq Bey</b>(NO) 미정(질병, 어제 결장), NO 백투백", "<b>McConnell</b>(IND) 미정 · <b>DJJ</b>(DEN) 결장 · <b>Kuminga</b>(MIN) 3~4주 결장"],
+ "games": {
+  "NY@PHX": {"stars": 0, "verdict": "약함 (52.5%)", "reasons": ["<b>Booker 🔥</b> 최근 5경기 33.0점 3P 44%, 어제 PHI전 36점", "<b>Miles Bridges 🔥</b> 최근 5경기 20.2점 3P 46%, ±+7.2", "NY 최근 5경기 3P 30.8%(시즌 35.6%), Mikal Bridges 3P 30%", "지난 시즌 맞대결 PHX 2승 0패", "PHX 최근 10경기 7-3, 홈에서 +2.5 언더독"], "risk": "양 팀 모두 백투백. PHX 최근 5경기 상대 3P 39.3% 허용. NY 2연승"},
+  "SA@CHA": {"stars": 0, "verdict": "약함 (52.3%)", "reasons": ["CHA <b>5연승</b>, 최근 10경기 9-1 (점수차 +10.0)", "CHA 최근 5경기 3P <b>45.1%</b>, 실점 103.8", "<b>Naz Reid 🔥</b> 최근 4경기 22.8점 11.2리 3P 50%, ±+11.5 · Schröder 최근 5경기 15.0점", "9점은 느린 페이스(CHA 93.2) 경기에서 큰 숫자, 총점 205.5"], "risk": "SA <b>6연승</b>, 원정 16-2, 최근 5경기 실점 96.8. Coby White 2주 결장"},
+  "MIL@ATL": {"stars": 0, "verdict": "⚠️ 모델 의심 (54.3%)", "reasons": ["MIL 11연패, 원정 1-16, Kuzma·Rollins 결장"], "risk": "10.5점, 모델−시장 +6.4"},
+  "MIA@OKC": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.9%)", "reasons": ["MIA 4연패, OKC 4연승"], "risk": "이번 시즌 맞대결 MIA 승, 모델−시장 +5.8"},
+  "LAC@CLE": {"stars": 0, "verdict": "약함 (52.0%)", "reasons": ["11.5점은 큰 숫자"], "risk": "LAC 원정 1-15, Garland·Wagler 미정"},
+  "DEN@MIN": {"stars": 0, "verdict": "약함 (51.7%)", "reasons": ["이틀 전 MIN이 DEN 원정에서 113-101 승", "DEN DJJ 결장"], "risk": "MIN Kuminga 이탈, Edwards 장기 결장"},
+  "ORL@IND": {"stars": 0, "verdict": "관망", "reasons": ["ORL 원정 12-6"], "risk": "모델 50.8%"},
+  "LAL@NO": {"stars": 0, "verdict": "관망", "reasons": ["NO 백투백, MPJ·Bey 미정"], "risk": "라인 −12.5 → −10.5로 NO 쪽 이동, 모델 50.8%"},
+  "BKN@SAC": {"stars": 0, "verdict": "관망", "reasons": ["SAC 5연패"], "risk": "모델 50.6%"}
+ }
+}

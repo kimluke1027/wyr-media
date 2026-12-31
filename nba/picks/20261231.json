@@ -1,0 +1,97 @@
+{
+ "date_us": "20261231",
+ "made_kst": "2027-01-01 01:45",
+ "note": "🔥 모델 의심 제외",
+ "picks": [
+  {
+   "game": "SA@CHA",
+   "type": "spread",
+   "side": "CHA",
+   "line": 9,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.523
+  },
+  {
+   "game": "MIL@ATL",
+   "type": "spread",
+   "side": "ATL",
+   "line": -10.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.543
+  },
+  {
+   "game": "LAC@CLE",
+   "type": "spread",
+   "side": "LAC",
+   "line": 11.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.52
+  },
+  {
+   "game": "ORL@IND",
+   "type": "spread",
+   "side": "ORL",
+   "line": 2.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.508
+  },
+  {
+   "game": "DEN@MIN",
+   "type": "spread",
+   "side": "MIN",
+   "line": 2,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.517
+  },
+  {
+   "game": "BKN@SAC",
+   "type": "spread",
+   "side": "BKN",
+   "line": -5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.506
+  },
+  {
+   "game": "LAL@NO",
+   "type": "spread",
+   "side": "NO",
+   "line": 10.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.508
+  },
+  {
+   "game": "MIA@OKC",
+   "type": "spread",
+   "side": "OKC",
+   "line": -2,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.539
+  },
+  {
+   "game": "NY@PHX",
+   "type": "spread",
+   "side": "PHX",
+   "line": 2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.525
+  }
+ ]
+}

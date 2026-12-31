@@ -11,7 +11,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.525
+   "p": 0.525,
+   "result": "L",
+   "profit": -1,
+   "score": "NO 97 - 115 DET",
+   "close_line": 10.5,
+   "clv": -1.0
   },
   {
    "game": "WSH@TOR",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.514
+   "p": 0.514,
+   "result": "W",
+   "profit": 0.91,
+   "score": "WSH 100 - 113 TOR",
+   "close_line": -7.5,
+   "clv": -0.5
   },
   {
    "game": "BOS@CHI",
@@ -31,7 +41,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.518
+   "p": 0.518,
+   "result": "L",
+   "profit": -1,
+   "score": "BOS 115 - 100 CHI",
+   "close_line": 12.5,
+   "clv": -0.5
   },
   {
    "game": "PHI@PHX",
@@ -41,7 +56,12 @@
    "odds": 1.93,
    "stars": 1,
    "tier": "game",
-   "p": 0.506
+   "p": 0.506,
+   "result": "W",
+   "profit": 0.93,
+   "score": "PHI 117 - 123 PHX",
+   "close_line": -3.5,
+   "clv": -1.0
   },
   {
    "game": "NY@UTAH",
@@ -51,7 +71,12 @@
    "odds": 1.93,
    "stars": 1,
    "tier": "game",
-   "p": 0.505
+   "p": 0.505,
+   "result": "W",
+   "profit": 0.93,
+   "score": "NY 115 - 111 UTAH",
+   "close_line": 5.5,
+   "clv": 0.0
   },
   {
    "game": "HOU@GS",
@@ -61,7 +86,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "game",
-   "p": 0.5
+   "p": 0.5,
+   "result": "W",
+   "profit": 0.89,
+   "score": "HOU 105 - 106 GS",
+   "close_line": 5.5,
+   "clv": 2.0
   }
  ]
 }
