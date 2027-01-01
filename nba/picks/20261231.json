@@ -11,7 +11,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.523
+   "p": 0.523,
+   "result": "L",
+   "profit": -1,
+   "score": "SA 115 - 93 CHA",
+   "close_line": 8.5,
+   "clv": 0.5
   },
   {
    "game": "MIL@ATL",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.543
+   "p": 0.543,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MIL 111 - 128 ATL",
+   "close_line": -11.5,
+   "clv": 1.0
   },
   {
    "game": "LAC@CLE",
@@ -31,7 +41,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.52
+   "p": 0.52,
+   "result": "L",
+   "profit": -1,
+   "score": "LAC 123 - 135 CLE",
+   "close_line": 10.5,
+   "clv": 1.0
   },
   {
    "game": "ORL@IND",
@@ -41,7 +56,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "game",
-   "p": 0.508
+   "p": 0.508,
+   "result": "W",
+   "profit": 0.89,
+   "score": "ORL 135 - 110 IND",
+   "close_line": 1.5,
+   "clv": 1.0
   },
   {
    "game": "DEN@MIN",
@@ -51,7 +71,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.517
+   "p": 0.517,
+   "result": "L",
+   "profit": -1,
+   "score": "DEN 123 - 114 MIN",
+   "close_line": 2.5,
+   "clv": -0.5
   },
   {
    "game": "BKN@SAC",
@@ -61,7 +86,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.506
+   "p": 0.506,
+   "result": "W",
+   "profit": 0.91,
+   "score": "BKN 129 - 105 SAC",
+   "close_line": -5.5,
+   "clv": 0.5
   },
   {
    "game": "LAL@NO",
@@ -71,7 +101,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.508
+   "p": 0.508,
+   "result": "W",
+   "profit": 0.91,
+   "score": "LAL 116 - 111 NO",
+   "close_line": 11.5,
+   "clv": -1.0
   },
   {
    "game": "MIA@OKC",
@@ -81,7 +116,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.539
+   "p": 0.539,
+   "result": "W",
+   "profit": 0.91,
+   "score": "MIA 109 - 114 OKC",
+   "close_line": -2.5,
+   "clv": 0.5
   },
   {
    "game": "NY@PHX",
@@ -91,7 +131,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.525
+   "p": 0.525,
+   "result": "W",
+   "profit": 0.91,
+   "score": "NY 102 - 121 PHX",
+   "close_line": 1.5,
+   "clv": 1.0
   }
  ]
 }

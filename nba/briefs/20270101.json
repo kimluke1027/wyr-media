@@ -1,0 +1,13 @@
+{
+ "headline": "<b>어제 6승 3패 +2.44u</b> (🔥 CHA ❌, PHX ✅). 누적 44승 34패 +6.88u. 오늘 6경기. 🔥는 모델 의심을 뺀 <b>DAL +13.5</b>, <b>WSH +12.5</b>. 둘 다 큰 핸디캡을 받는 언더독이고 약함입니다.",
+ "top": ["DAL@HOU", "SA@WSH"],
+ "watch": ["<b>Flagg·Gafford·Caleb Martin</b>(DAL) 결장 유력 · Eason(HOU) 미정", "<b>Tatum</b>(BOS) 미정(휴식) · <b>Ace Bailey</b>(UTAH) 결장", "<b>Quickley·Poeltl</b>(TOR) 미정 · <b>Sarr</b>(WSH) 미정 · <b>Edgecombe</b>(PHI) 미정"],
+ "games": {
+  "DAL@HOU": {"stars": 0, "verdict": "약함 (52.7%)", "reasons": ["DAL <b>5연승</b>, 최근 10경기 8-2 (점수차 +10.6)", "13.5점은 매우 큰 숫자. 오픈 −16.5에서 −13.5로 이미 3점 이동", "HOU <b>3연패</b>, 최근 5경기 득점 110.0(시즌 117.2)", "이번 시즌 맞대결 1승 1패 (DAL 홈 116-111 승)"], "risk": "<b>Flagg(최근 5경기 39.2점)·Gafford·Martin 결장 유력</b>. 주전 3명이 빠지면 DAL 벤치 싸움. 모델에는 반영됨"},
+  "SA@WSH": {"stars": 0, "verdict": "약함 (51.9%)", "reasons": ["SA <b>백투백</b>(어제 CHA 원정 22점 차 승)", "12.5점은 원정팀에게 큰 숫자", "WSH 최근 5경기 3P 40.1%, 상대 3P 32.7%"], "risk": "SA <b>7연승</b>, 원정 17-2, 최근 5경기 실점 94.8. 어제 Wemby 31점. WSH는 Kyshawn George 결장, Sarr 미정, AD 이적"},
+  "BOS@UTAH": {"stars": 0, "verdict": "⚠️ 모델 의심 (55.1%)", "reasons": ["BOS 14연승, UTAH Ace Bailey·Hayes 결장"], "risk": "<b>Tatum 미정(휴식)</b>. 모델−시장 차이 7.8점"},
+  "ORL@DET": {"stars": 0, "verdict": "⚠️ 모델 의심 (54.1%)", "reasons": ["ORL 원정 13-6"], "risk": "ORL 백투백, DET 3연승"},
+  "PHI@MIL": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.4%)", "reasons": ["13점은 큰 숫자"], "risk": "MIL 12연패, 백투백. 상대전적 PHI 6연승"},
+  "LAC@TOR": {"stars": 0, "verdict": "관망 (50.7%)", "reasons": ["TOR Quickley·Poeltl 미정"], "risk": "LAC 원정 1-16, 백투백"}
+ }
+}

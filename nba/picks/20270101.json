@@ -1,0 +1,67 @@
+{
+ "date_us": "20270101",
+ "made_kst": "2027-01-02 02:00",
+ "note": "🔥 모델 의심 제외",
+ "picks": [
+  {
+   "game": "SA@WSH",
+   "type": "spread",
+   "side": "WSH",
+   "line": 12.5,
+   "odds": 1.89,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.519
+  },
+  {
+   "game": "ORL@DET",
+   "type": "spread",
+   "side": "ORL",
+   "line": 7,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.541
+  },
+  {
+   "game": "LAC@TOR",
+   "type": "spread",
+   "side": "LAC",
+   "line": 9.5,
+   "odds": 1.93,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.507
+  },
+  {
+   "game": "PHI@MIL",
+   "type": "spread",
+   "side": "MIL",
+   "line": 13,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.534
+  },
+  {
+   "game": "DAL@HOU",
+   "type": "spread",
+   "side": "DAL",
+   "line": 13.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.527
+  },
+  {
+   "game": "BOS@UTAH",
+   "type": "spread",
+   "side": "BOS",
+   "line": -8.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.551
+  }
+ ]
+}
