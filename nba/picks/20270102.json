@@ -1,0 +1,107 @@
+{
+ "date_us": "20270102",
+ "made_kst": "2027-01-02 16:45",
+ "note": "🔥 모델 의심 제외",
+ "picks": [
+  {
+   "game": "CLE@CHA",
+   "type": "spread",
+   "side": "CHA",
+   "line": 3.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.541
+  },
+  {
+   "game": "NY@DEN",
+   "type": "spread",
+   "side": "DEN",
+   "line": -4.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.505
+  },
+  {
+   "game": "MIN@IND",
+   "type": "spread",
+   "side": "IND",
+   "line": 2.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.538
+  },
+  {
+   "game": "MIA@NO",
+   "type": "spread",
+   "side": "NO",
+   "line": 6.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.526
+  },
+  {
+   "game": "DAL@ATL",
+   "type": "spread",
+   "side": "DAL",
+   "line": 6.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.544
+  },
+  {
+   "game": "LAL@CHI",
+   "type": "spread",
+   "side": "CHI",
+   "line": 7.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.538
+  },
+  {
+   "game": "UTAH@OKC",
+   "type": "spread",
+   "side": "OKC",
+   "line": -12.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.507
+  },
+  {
+   "game": "BKN@GS",
+   "type": "spread",
+   "side": "BKN",
+   "line": 8.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.585
+  },
+  {
+   "game": "SAC@PHX",
+   "type": "spread",
+   "side": "PHX",
+   "line": -13.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "game",
+   "p": 0.503
+  },
+  {
+   "game": "BOS@POR",
+   "type": "spread",
+   "side": "BOS",
+   "line": -1.5,
+   "odds": 1.91,
+   "stars": 1,
+   "tier": "top",
+   "p": 0.52
+  }
+ ]
+}

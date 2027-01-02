@@ -1,0 +1,17 @@
+{
+ "headline": "<b>어제 3승 3패 −0.27u</b> (🔥 WSH ❌, DAL ✅: Flagg 없이 DAL이 10점 차 승). 누적 47승 37패 +6.61u. 오늘 10경기(첫 경기 03:00). 🔥는 모델 의심을 뺀 <b>NO +6.5</b>, <b>BOS −1.5</b>. 둘 다 약함이고, 둘 다 미정 선수가 <b>출전해야 유리한</b> 픽입니다.",
+ "top": ["MIA@NO", "BOS@POR"],
+ "watch": ["<b>Tatum</b>(BOS, 어제 휴식)·<b>Paul George</b>(팔, 본인은 괜찮다고 함) 미정, BOS 백투백 · <b>Morant</b>(POR) 미정(질병)", "<b>Curry</b>(GS) 출전 예상(Kerr) · <b>Podziemski</b>(GS) 최소 2주 결장", "<b>Zion·Bey</b>(NO) 출전 유력, <b>MPJ</b> 미정 · <b>Flagg</b>(DAL) 미정 · <b>Anunoby</b>(NY)·<b>J. Allen</b>(CLE) 미정"],
+ "games": {
+  "MIA@NO": {"stars": 0, "verdict": "약함 (52.6%)", "reasons": ["MIA <b>5연패</b>, 최근 5경기 실점 <b>126.4</b>, 상대 3P 48.0% 허용", "MIA Adebayo 최근 5경기 ±−8.8, Davion Mitchell ±−11.0", "NO <b>Zion·Bey 출전 유력</b>(최근 질병·허리로 결장)", "라인 오픈 −5.5에서 −6.5로 MIA 쪽 이동해 가격이 좋아짐"], "risk": "NO 9연패, 최근 5경기 3P 28.3%. MPJ 미정. <b>Zion·Bey가 빠지면 무효</b>"},
+  "BOS@POR": {"stars": 0, "verdict": "약함 (52.0%)", "reasons": ["BOS <b>15연승</b>, 최근 10경기 +15.6", "Pritchard 🔥 최근 5경기 19.0점, BOS 최근 5경기 실점 103.2", "POR 최근 10경기 3-7, 최근 5경기 3P 28.8%, <b>Morant 미정</b>(질병)", "핸디캡이 −1.5라 사실상 승패 맞히기"], "risk": "BOS <b>백투백</b>, POR 4일 휴식. <b>Tatum·PG가 빠지면 무효</b>. 라인이 오픈 −2.5에서 POR 쪽으로 1점 이동"},
+  "BKN@GS": {"stars": 0, "verdict": "⚠️ 모델 의심 (58.5%)", "reasons": ["GS Podziemski 2주 결장, 최근 10경기 3-7"], "risk": "모델−시장 차이 12.9점. 모델은 Curry를 미정으로 봤지만 Kerr는 출전 예상"},
+  "DAL@ATL": {"stars": 0, "verdict": "⚠️ 모델 의심 (54.4%)", "reasons": ["DAL 6연승, 어제 Flagg 없이 HOU 원정 승"], "risk": "DAL 백투백, Flagg·Gafford·Martin 미정"},
+  "CLE@CHA": {"stars": 0, "verdict": "⚠️ 모델 의심 (54.1%)", "reasons": ["CHA 최근 10경기 8-2, 이번 시즌 맞대결 CHA 승"], "risk": "라인이 CLE 쪽으로 1점 이동. J. Allen 미정"},
+  "MIN@IND": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.8%)", "reasons": ["MIN Edwards·Kuminga 등 결장"], "risk": "승패 배당이 MIN 쪽으로 이동"},
+  "LAL@CHI": {"stars": 0, "verdict": "⚠️ 모델 의심 (53.8%)", "reasons": ["CHI 홈, Kessler(LAL) 미정"], "risk": "LAL 원정 14-3, CHI 3연패, Giddey 미정"},
+  "UTAH@OKC": {"stars": 0, "verdict": "관망", "reasons": ["UTAH 백투백, OKC 5연승"], "risk": "12.5점"},
+  "NY@DEN": {"stars": 0, "verdict": "관망", "reasons": ["NY Anunoby 미정, Shamet 결장 유력"], "risk": "모델 50.5%"},
+  "SAC@PHX": {"stars": 0, "verdict": "관망", "reasons": ["SAC 6연패, 상대전적 PHX 6연승"], "risk": "13.5점"}
+ }
+}

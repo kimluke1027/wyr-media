@@ -11,7 +11,12 @@
    "odds": 1.89,
    "stars": 1,
    "tier": "top",
-   "p": 0.519
+   "p": 0.519,
+   "result": "L",
+   "profit": -1,
+   "score": "SA 120 - 101 WSH",
+   "close_line": 12.5,
+   "clv": 0.0
   },
   {
    "game": "ORL@DET",
@@ -21,7 +26,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.541
+   "p": 0.541,
+   "result": "L",
+   "profit": -1,
+   "score": "ORL 104 - 119 DET",
+   "close_line": 6.5,
+   "clv": 0.5
   },
   {
    "game": "LAC@TOR",
@@ -31,7 +41,12 @@
    "odds": 1.93,
    "stars": 1,
    "tier": "game",
-   "p": 0.507
+   "p": 0.507,
+   "result": "L",
+   "profit": -1,
+   "score": "LAC 95 - 130 TOR",
+   "close_line": 9.5,
+   "clv": 0.0
   },
   {
    "game": "PHI@MIL",
@@ -41,7 +56,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.534
+   "p": 0.534,
+   "result": "W",
+   "profit": 0.91,
+   "score": "PHI 113 - 101 MIL",
+   "close_line": 11.5,
+   "clv": 1.5
   },
   {
    "game": "DAL@HOU",
@@ -51,7 +71,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "top",
-   "p": 0.527
+   "p": 0.527,
+   "result": "W",
+   "profit": 0.91,
+   "score": "DAL 114 - 104 HOU",
+   "close_line": 13.5,
+   "clv": 0.0
   },
   {
    "game": "BOS@UTAH",
@@ -61,7 +86,12 @@
    "odds": 1.91,
    "stars": 1,
    "tier": "game",
-   "p": 0.551
+   "p": 0.551,
+   "result": "W",
+   "profit": 0.91,
+   "score": "BOS 121 - 107 UTAH",
+   "close_line": -9.5,
+   "clv": 1.0
   }
  ]
 }
